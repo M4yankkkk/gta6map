@@ -1,19 +1,19 @@
 import { expect, test } from "@playwright/test";
 
-test.describe("Vice Atlas CTF MVP", () => {
+test.describe("SHERLOCKED 3.0", () => {
   test("loads atlas, opens mission list, navigates to mission, submits demo flag, and preserves progress", async ({
     page,
   }) => {
     await page.goto("/");
 
     // HUD visible with Chapter I and 0 RP, and map finishes initializing
-    await expect(page.getByText("Vice Atlas", { exact: true })).toBeVisible();
-    await expect(page.getByText("0 RP", { exact: true })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "SHERLOCKED 3.0" })).toBeVisible();
+    await expect(page.getByRole("region", { name: "Campaign progress" }).getByText("0 RP", { exact: true })).toBeVisible();
     await expect(page.getByText("0/4", { exact: true })).toBeVisible();
-    await expect(page.getByText("Initializing Vice Atlas…")).toBeHidden({ timeout: 15000 });
+    await expect(page.getByText("Initializing SHERLOCKED 3.0…")).toBeHidden({ timeout: 15000 });
     await page.waitForTimeout(600);
     await page.screenshot({
-      path: "/home/mayank-tiwari/.gemini/antigravity/brain/aebd4d6c-aa4e-4fdb-94b9-7b679ef2cfac/scratch/e2e_desktop_ch1.png",
+      path: "test-results/e2e_desktop_ch1.png",
     });
 
     // Direct navigation to locked Chapter II mission shows unavailable state
@@ -30,7 +30,7 @@ test.describe("Vice Atlas CTF MVP", () => {
     // Mission page loads & flag submission works
     await expect(page.getByRole("heading", { name: "Harbor Beacon" })).toBeVisible();
     await page.screenshot({
-      path: "/home/mayank-tiwari/.gemini/antigravity/brain/aebd4d6c-aa4e-4fdb-94b9-7b679ef2cfac/scratch/e2e_mission_page.png",
+      path: "test-results/e2e_mission_page.png",
     });
     await page.getByPlaceholder("Enter flag (e.g. DEMO{solve})").fill("DEMO{solve}");
     await page.getByRole("button", { name: "Submit Flag" }).click();
@@ -39,9 +39,9 @@ test.describe("Vice Atlas CTF MVP", () => {
 
     // Return to map and verify 100 RP persisted across reload
     await page.getByRole("link", { name: "Back to Map" }).click();
-    await expect(page.getByText("100 RP")).toBeVisible();
+    await expect(page.getByRole("region", { name: "Campaign progress" }).getByText("100 RP", { exact: true })).toBeVisible();
     await page.reload();
-    await expect(page.getByText("100 RP")).toBeVisible();
+    await expect(page.getByRole("region", { name: "Campaign progress" }).getByText("100 RP", { exact: true })).toBeVisible();
   });
 
   test("supports mobile viewport 390x844 without overlapping controls", async ({
@@ -49,13 +49,43 @@ test.describe("Vice Atlas CTF MVP", () => {
   }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto("/");
-    await expect(page.getByText("Vice Atlas", { exact: true })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "SHERLOCKED 3.0" })).toBeVisible();
     await expect(page.getByRole("button", { name: "Zoom in" })).toBeVisible();
     await expect(page.getByRole("button", { name: /Missions/i })).toBeVisible();
-    await expect(page.getByText("Initializing Vice Atlas…")).toBeHidden({ timeout: 15000 });
+    await expect(page.getByText("Initializing SHERLOCKED 3.0…")).toBeHidden({ timeout: 15000 });
     await page.waitForTimeout(500);
     await page.screenshot({
-      path: "/home/mayank-tiwari/.gemini/antigravity/brain/aebd4d6c-aa4e-4fdb-94b9-7b679ef2cfac/scratch/e2e_mobile_ch1.png",
+      path: "test-results/e2e_mobile_ch1.png",
     });
   });
+});
+
+test("mission card follows its point and closes with Escape", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  await expect(page.locator(".maplibregl-canvas")).toBeVisible();
+  await expect(page.getByText("Initializing SHERLOCKED 3.0…")).toBeHidden();
+  await page.getByRole("button", { name: "Missions", exact: true }).click();
+  await page.getByRole("button", { name: "Locate" }).first().click();
+  const card = page.getByRole("complementary", { name: /Mission preview/ });
+  await expect(card).toBeVisible();
+  await expect(card.getByRole("link", { name: "View Mission" })).toBeVisible();
+  const before = (await card.boundingBox())!;
+  await page.mouse.move(250, 300);
+  await page.mouse.down();
+  await page.mouse.move(330, 300, { steps: 10 });
+  await expect.poll(async () => (await card.boundingBox())!.x - before.x).toBeGreaterThan(60);
+  await page.mouse.up();
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect(card).toBeInViewport({ ratio: 0.99 });
+  await page.screenshot({ path: "test-results/mission-popup.png" });
+  const anchor = (await card.boundingBox())!;
+  await page.keyboard.press("Escape");
+  await expect(card).toBeHidden();
+  await page.mouse.move(anchor.x + anchor.width / 2, anchor.y + anchor.height + 26);
+  const hover = page.locator(".vice-hover-popup");
+  await expect(hover).toContainText("Harbor Beacon");
+  await expect(hover).toContainText("100 RP");
+  await page.mouse.move(100, 150);
+  await expect(hover).toBeHidden();
 });

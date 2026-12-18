@@ -9,7 +9,7 @@ export function NotFoundPage() {
         Sector Not Found
       </h1>
       <p className="mt-2 max-w-sm text-sm text-slate-400">
-        The requested route does not exist on Vice Atlas.
+        The requested route does not exist on SHERLOCKED 3.0.
       </p>
       <Link
         to="/"

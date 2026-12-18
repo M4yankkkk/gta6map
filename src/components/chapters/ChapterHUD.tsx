@@ -1,7 +1,9 @@
-import { CheckCircle2, List, Lock, Trophy, Users } from "lucide-react";
+import { useRef, useState } from "react";
+import { BookOpen, Check, Crosshair, Lock, Map, Menu, Moon, Sun, Users, X } from "lucide-react";
 import { getNextChapterProgress } from "../../lib/progression/eligibility";
 import { useUIStore } from "../../stores/uiStore";
-import type { Chapter, ChapterId, MissionSummary, Progress } from "../../types/competition";
+import type { Chapter, MissionSummary, Progress } from "../../types/competition";
+import "./hud.css";
 
 interface ChapterHUDProps {
   chapters: Chapter[];
@@ -10,165 +12,111 @@ interface ChapterHUDProps {
 }
 
 export function ChapterHUD({ chapters, progress, missions }: ChapterHUDProps) {
-  const setMissionListOpen = useUIStore((s) => s.setMissionListOpen);
-  const requestFocusChapter = useUIStore((s) => s.requestFocusChapter);
+  const { setMissionListOpen, requestFocusChapter, setSelectedMissionId, mapTheme, toggleMapTheme } = useUIStore();
+  const [expanded, setExpanded] = useState(false);
+  const [panel, setPanel] = useState<"Intel" | "Crew">("Intel");
+  const dialog = useRef<HTMLDialogElement>(null);
+  const stage = progress.highestUnlockedChapter;
+  const current = chapters.find(c => c.id === stage);
+  const { nextChapter, remainingRP, percent } = getNextChapterProgress(stage, progress.totalRP, chapters);
+  const solved = missions.filter(m => m.solved).length;
 
-  const currentChapter = chapters.find(
-    (c) => c.id === progress.highestUnlockedChapter
-  );
-  const nextInfo = getNextChapterProgress(
-    progress.highestUnlockedChapter,
-    progress.totalRP,
-    chapters
-  );
-  const solvedCount = missions.filter((m) => m.solved).length;
+  function focus(chapter: Chapter) {
+    setSelectedMissionId(null);
+    requestFocusChapter(chapter.id);
+    setExpanded(false);
+    dialog.current?.close();
+  }
+
+  function showPanel(name: typeof panel) {
+    setPanel(name);
+    setExpanded(false);
+    dialog.current?.showModal();
+  }
+
+  function openMissions() {
+    setExpanded(false);
+    setSelectedMissionId(null);
+    setMissionListOpen(true);
+  }
+
+  const actions = [
+    { icon: Map, label: "Map", run: () => current && focus(current) },
+    { icon: Crosshair, label: "Missions", run: openMissions },
+    { icon: BookOpen, label: "Intel", run: () => showPanel("Intel") },
+    { icon: Users, label: "Crew", run: () => showPanel("Crew") },
+    { icon: mapTheme === "night" ? Sun : Moon, label: mapTheme === "night" ? "Day mode" : "Night mode", run: toggleMapTheme },
+  ];
 
   return (
-    <header className="pointer-events-none fixed inset-x-0 top-0 z-30 p-2.5 sm:p-3.5">
-      <div className="pointer-events-auto mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-2.5 rounded-xl border border-slate-400/20 bg-[#090e1a]/88 px-3.5 py-2.5 shadow-2xl backdrop-blur-md">
-        {/* Brand Identity */}
-        <div className="flex items-center gap-2.5">
-          <svg
-            viewBox="0 0 32 32"
-            className="h-8 w-8 shrink-0"
-            aria-hidden="true"
-          >
-            <polygon
-              points="16,2 29,9.5 29,22.5 16,30 3,22.5 3,9.5"
-              fill="#0c1526"
-              stroke="#ff4f8b"
-              strokeWidth="2"
-            />
-            <path
-              d="M9 12 L16 22 L23 12"
-              fill="none"
-              stroke="#2dd4bf"
-              strokeWidth="2.4"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
-          <div>
-            <div className="flex items-center gap-2">
-              <span className="font-display text-lg font-bold uppercase tracking-wider text-slate-50 leading-none">
-                Vice Atlas
-              </span>
-              <span className="rounded border border-[#ff4f8b]/40 bg-[#ff4f8b]/12 px-1.5 py-0.5 font-mono-tech text-[10px] uppercase tracking-wider text-[#ff4f8b]">
-                Demo
-              </span>
-            </div>
-            <p className="hidden text-[11px] text-slate-400 sm:block">
-              Operation Sundown
-            </p>
-          </div>
+    <>
+      <header className="atlas-brand">
+        <h1><img src="/sherlocked.png" width="1660" height="248" alt="SHERLOCKED 3.0" /></h1>
+        <p>Operation Sundown</p>
+      </header>
+
+      <nav className="hud-glass atlas-rail" aria-label="Map navigation" data-expanded={expanded}>
+        <button aria-expanded={expanded} aria-label={expanded ? "Collapse sidebar" : "Expand sidebar"}
+          onClick={() => setExpanded(!expanded)}>
+          {expanded ? <X /> : <Menu />}<span>Close</span>
+        </button>
+        {actions.map(({ icon: Icon, label, run }) => (
+          <button key={label} aria-label={label} onClick={run} aria-current={label === "Map" ? "page" : undefined}>
+            <Icon /><span>{label}</span>
+          </button>
+        ))}
+      </nav>
+
+      <section className="hud-glass chapter-dock" aria-label="Campaign progress">
+        <div className="flex items-center justify-between gap-2">
+          <h2 className="font-display truncate text-lg font-bold uppercase tracking-wide">
+            <span>Ch {current?.romanNumeral}</span> · {current?.title}
+          </h2>
+          <button className="flex items-center gap-1.5 text-xs text-slate-200" onClick={openMissions}>
+            <Crosshair size={14} /> <span>{solved}/{missions.length}</span> solved
+          </button>
         </div>
-
-        {/* Chapter & RP Progress */}
-        <div className="flex min-w-[200px] flex-1 flex-col gap-1 sm:max-w-md sm:px-3">
-          <div className="flex items-baseline justify-between gap-2 text-xs">
-            <span className="font-display text-sm font-semibold uppercase tracking-wide text-slate-100">
-              Ch {currentChapter?.romanNumeral ?? "I"} ·{" "}
-              <span className="text-[#2dd4bf]">
-                {currentChapter?.title ?? "Small Beginnings"}
-              </span>
-            </span>
-            <span className="font-mono-tech text-xs font-semibold text-[#f5b942]">
-              {progress.totalRP.toLocaleString()} RP
-            </span>
-          </div>
-
-          <div className="flex items-center gap-2">
-            <div
-              className="h-1.5 flex-1 overflow-hidden rounded-full bg-slate-800"
-              role="progressbar"
-              aria-valuenow={nextInfo.percent}
-              aria-valuemin={0}
-              aria-valuemax={100}
-              aria-label="Chapter unlock progress"
-            >
-              <div
-                className="h-full rounded-full bg-gradient-to-r from-[#2dd4bf] to-[#ff4f8b] transition-all duration-300"
-                style={{ width: `${nextInfo.percent}%` }}
-              />
-            </div>
-            <span className="font-mono-tech text-[10px] text-slate-400 whitespace-nowrap">
-              {progress.campaignComplete ? (
-                <span className="inline-flex items-center gap-1 text-emerald-400">
-                  <Trophy className="h-3 w-3" /> Complete
-                </span>
-              ) : nextInfo.nextChapter ? (
-                `${nextInfo.remainingRP.toLocaleString()} RP to Ch ${nextInfo.nextChapter.romanNumeral}`
-              ) : (
-                "Final Chapter"
-              )}
-            </span>
-          </div>
+        <nav aria-label="Campaign chapters">
+          {chapters.map(ch => (
+            <button key={ch.id} aria-disabled={ch.id > stage} aria-current={ch.id === stage ? "step" : undefined}
+              aria-label={`Chapter ${ch.romanNumeral}, ${ch.title}, ${ch.regionName}, ${ch.minRP} RP`}
+              onClick={() => ch.id <= stage && focus(ch)}>
+              {ch.id < stage ? <Check size={14} /> : ch.id > stage ? <Lock size={12} /> : null}
+              {ch.romanNumeral}
+              <span role="tooltip">{ch.regionName} · {ch.title}<br />{ch.minRP.toLocaleString()} RP</span>
+            </button>
+          ))}
+        </nav>
+        <div className="flex items-center gap-3 font-mono-tech text-[11px] text-slate-300">
+          <strong className="whitespace-nowrap text-amber-300">{progress.totalRP.toLocaleString()} RP</strong>
+          <progress aria-label="Chapter unlock progress" max={100} value={percent} />
+          {progress.campaignComplete ? "Campaign complete" : !nextChapter ? "Final chapter" :
+            remainingRP ? `${remainingRP.toLocaleString()} RP to Ch ${nextChapter.romanNumeral}` : "RP target reached"}
         </div>
+      </section>
 
-        {/* Chapter I-VI Pills (Desktop/Tablet) */}
-        <nav
-          className="hidden items-center gap-1 lg:flex"
-          aria-label="Campaign chapters"
-        >
-          {chapters.map((ch) => {
-            const unlocked = ch.id <= progress.highestUnlockedChapter;
-            const isCurrent = ch.id === progress.highestUnlockedChapter;
+      <dialog ref={dialog} className="hud-glass atlas-panel" aria-label={panel}
+        onClick={e => { if (e.target === e.currentTarget) dialog.current?.close(); }}>
+        <div className="p-5">
+          <div className="mb-4 flex items-center justify-between">
+            <h2 className="font-display text-2xl font-bold uppercase">{panel === "Crew" ? progress.crewName : "Chapter intel"}</h2>
+            <button className="p-2" aria-label="Close" onClick={() => dialog.current?.close()}><X size={18} /></button>
+          </div>
+          {panel === "Crew" && <p className="mb-4 text-sm text-amber-300">{progress.totalRP.toLocaleString()} RP · {solved} missions solved</p>}
+          {chapters.map(ch => {
+            const local = missions.filter(m => m.chapterId === ch.id);
             return (
-              <button
-                key={ch.id}
-                type="button"
-                disabled={!unlocked}
-                onClick={() => unlocked && requestFocusChapter(ch.id as ChapterId)}
-                title={
-                  unlocked
-                    ? `Ch ${ch.romanNumeral}: ${ch.title} (${ch.regionName})`
-                    : `Locked · Requires ${ch.minRP.toLocaleString()} RP`
-                }
-                className={`flex h-8 min-w-[2.25rem] items-center justify-center gap-1 rounded-md border px-2 font-mono-tech text-xs font-medium transition ${
-                  isCurrent
-                    ? "border-[#ff4f8b]/70 bg-[#ff4f8b]/18 text-white"
-                    : unlocked
-                    ? "border-slate-600/50 bg-slate-800/70 text-slate-200 hover:border-[#2dd4bf]/60 hover:text-[#2dd4bf]"
-                    : "cursor-not-allowed border-slate-800 bg-slate-900/50 text-slate-600"
-                }`}
-              >
-                {unlocked ? (
-                  ch.id < progress.highestUnlockedChapter ? (
-                    <CheckCircle2 className="h-3 w-3 text-emerald-400" />
-                  ) : null
-                ) : (
-                  <Lock className="h-3 w-3" />
-                )}
-                <span>{ch.romanNumeral}</span>
+              <button key={ch.id} disabled={ch.id > stage} onClick={() => focus(ch)}
+                className="block w-full border-t border-white/10 py-3 text-left text-sm enabled:hover:text-teal-300 disabled:text-slate-400">
+                <strong>{ch.romanNumeral} · {ch.regionName}</strong>
+                {ch.id > stage ? <span className="float-right">{ch.minRP.toLocaleString()} RP</span> :
+                  panel === "Crew" ? <span className="float-right">{local.filter(m => m.solved).length}/{local.length}</span> :
+                  <span className="mt-1 block text-xs leading-relaxed text-slate-300">{ch.introduction}</span>}
               </button>
             );
           })}
-        </nav>
-
-        {/* Crew & Mission List */}
-        <div className="flex items-center gap-2">
-          <div
-            className="hidden items-center gap-1.5 rounded-lg border border-slate-700/60 bg-slate-900/70 px-2.5 py-1.5 text-xs text-slate-300 xl:flex"
-            title="Simulated local crew session"
-          >
-            <Users className="h-3.5 w-3.5 text-[#2dd4bf]" />
-            <span>{progress.crewName}</span>
-          </div>
-
-          <button
-            type="button"
-            onClick={() => setMissionListOpen(true)}
-            className="inline-flex h-10 items-center gap-2 rounded-lg border border-[#2dd4bf]/45 bg-[#2dd4bf]/12 px-3 text-xs font-semibold text-[#2dd4bf] transition hover:bg-[#2dd4bf]/22 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ff4f8b]"
-          >
-            <List className="h-4 w-4" />
-            <span>Missions</span>
-            <span className="rounded bg-[#060911]/80 px-1.5 py-0.5 font-mono-tech text-[11px] text-slate-200">
-              {solvedCount}/{missions.length}
-            </span>
-          </button>
         </div>
-      </div>
-    </header>
+      </dialog>
+    </>
   );
 }
-

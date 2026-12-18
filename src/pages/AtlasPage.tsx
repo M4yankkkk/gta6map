@@ -2,7 +2,6 @@ import { useState } from "react";
 import { MapCanvas } from "../components/map/MapCanvas";
 import { ChapterHUD } from "../components/chapters/ChapterHUD";
 import { ChapterReveal } from "../components/chapters/ChapterReveal";
-import { MissionPreview } from "../components/missions/MissionPreview";
 import { MissionList } from "../components/missions/MissionList";
 import { DevToolsPanel } from "../components/shared/DevToolsPanel";
 import {
@@ -10,8 +9,6 @@ import {
   useChapters,
   useProgress,
 } from "../hooks/useCompetition";
-import { useUIStore } from "../stores/uiStore";
-
 const SHOW_DEV_TOOLS =
   import.meta.env.DEV || import.meta.env.VITE_DEMO_TOOLS === "true";
 
@@ -20,16 +17,10 @@ export function AtlasPage() {
   const { data: progress } = useProgress();
   const { data: missions = [] } = useAvailableMissions();
 
-  const selectedMissionId = useUIStore((s) => s.selectedMissionId);
-  const setSelectedMissionId = useUIStore((s) => s.setSelectedMissionId);
-
   const [pickMode, setPickMode] = useState(false);
   const [lastPickedCoords, setLastPickedCoords] = useState<
     [number, number] | null
   >(null);
-
-  const selectedMission =
-    missions.find((m) => m.id === selectedMissionId) ?? null;
 
   if (!progress || chapters.length === 0) {
     return (
@@ -58,12 +49,6 @@ export function AtlasPage() {
       />
 
       <ChapterReveal chapters={chapters} />
-
-      <MissionPreview
-        mission={selectedMission}
-        chapters={chapters}
-        onClose={() => setSelectedMissionId(null)}
-      />
 
       <MissionList missions={missions} chapters={chapters} />
 

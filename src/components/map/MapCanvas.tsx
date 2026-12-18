@@ -1,3 +1,4 @@
+import { MissionPreview } from "../missions/MissionPreview";
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
   AttributionControl,
@@ -92,7 +93,6 @@ export function MapCanvas({
   const focusChapterRequest = useUIStore((s) => s.focusChapterRequest);
   const setSelectedMissionId = useUIStore((s) => s.setSelectedMissionId);
   const setSavedCamera = useUIStore((s) => s.setSavedCamera);
-  const toggleMapTheme = useUIStore((s) => s.toggleMapTheme);
   const setMissionListOpen = useUIStore((s) => s.setMissionListOpen);
   const requestFocusChapter = useUIStore((s) => s.requestFocusChapter);
 
@@ -128,7 +128,7 @@ export function MapCanvas({
       if (!map || !ch) return;
       const useImmediate = immediate || prefersReducedMotion();
       map.fitBounds(ch.focusBounds, {
-        padding: { top: 84, right: 48, bottom: 48, left: 48 },
+        padding: { top: 112, right: 58, bottom: 154, left: 78 },
         duration: useImmediate ? 0 : 750,
       });
     },
@@ -261,16 +261,31 @@ export function MapCanvas({
           map.getCanvas().style.cursor = "pointer";
           const feature = e.features?.[0];
           if (!feature || feature.geometry.type !== "Point") return;
-          const title = String(feature.properties?.title ?? "");
-          const pts = Number(feature.properties?.points ?? 0);
-          const solved = Boolean(feature.properties?.solved);
-          const coords = feature.geometry.coordinates as [number, number];
+          if (selectedIdRef.current) return;
+          const mission = missionsRef.current.find(m => m.id === feature.properties?.id);
+          if (!mission) return;
+
+          const card = document.createElement("div");
+          const title = document.createElement("div");
+          title.className = "font-display text-xl font-bold uppercase tracking-wide text-[#ff9fc6]";
+          title.textContent = mission.title;
+          const details = document.createElement("div");
+          details.className = "mt-1 flex items-center justify-center gap-2 font-mono-tech text-[11px] uppercase text-slate-300";
+          details.textContent = mission.category;
+          const reward = document.createElement("span");
+          reward.className = "text-amber-300";
+          reward.textContent = `${mission.points} RP`;
+          details.append(reward);
+          if (mission.solved) {
+            const status = document.createElement("span");
+            status.className = "text-teal-300";
+            status.textContent = "Solved";
+            details.append(status);
+          }
+          card.append(title, details);
           hoverPopup
-            .setLngLat(coords)
-            .setHTML(
-              `<div class="text-xs font-medium text-slate-100">${title}</div><div class="font-mono text-[11px] ${solved ? "text-emerald-400" : "text-[#2dd4bf]"
-              }">${pts} RP ${solved ? "· SOLVED" : ""}</div>`
-            )
+            .setLngLat(mission.position.coordinates)
+            .setDOMContent(card)
             .addTo(map);
         });
 
@@ -369,30 +384,10 @@ export function MapCanvas({
     updateMissionSources(map, missions, selectedMissionId);
   }, [missions, selectedMissionId]);
 
-  // Focus camera when a mission is selected so marker stays clear of preview card
+  const selectedMission = missions.find(m => m.id === selectedMissionId);
   useEffect(() => {
-    const map = mapRef.current;
-    if (!map || !isReadyRef.current || !selectedMissionId) return;
-    const mission = missions.find((m) => m.id === selectedMissionId);
-    if (!mission) return;
-
-    const isMobile = window.innerWidth < 768;
-    const padding = isMobile
-      ? { top: 84, right: 24, bottom: 260, left: 24 }
-      : { top: 84, right: 390, bottom: 48, left: 48 };
-    const targetZoom = Math.max(map.getZoom(), 13.6);
-
-    if (prefersReducedMotion()) {
-      map.jumpTo({ center: mission.position.coordinates, zoom: targetZoom, padding });
-    } else {
-      map.easeTo({
-        center: mission.position.coordinates,
-        zoom: targetZoom,
-        padding,
-        duration: 450,
-      });
-    }
-  }, [selectedMissionId, missions]);
+    if (selectedMissionId) hoverPopupRef.current?.remove();
+  }, [selectedMissionId]);
 
   // Handle explicit chapter focus requests (HUD pills / reveal banner)
   useEffect(() => {
@@ -448,6 +443,16 @@ export function MapCanvas({
         aria-label="Vice City CTF Interactive Campaign Map"
       />
 
+      {!isLoading && mapRef.current && selectedMission && (
+        <MissionPreview
+          key={selectedMission.id}
+          map={mapRef.current}
+          mission={selectedMission}
+          chapters={chapters}
+          onClose={() => setSelectedMissionId(null)}
+        />
+      )}
+
       {isLoading && (
         <div
           className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center bg-[#060911]/75 backdrop-blur-xs"
@@ -455,7 +460,7 @@ export function MapCanvas({
           aria-live="polite"
         >
           <div className="rounded-xl border border-slate-400/20 bg-[#090e1a]/90 px-5 py-3 font-mono-tech text-xs uppercase tracking-widest text-[#2dd4bf]">
-            Initializing Vice Atlas…
+            Initializing SHERLOCKED 3.0…
           </div>
         </div>
       )}
@@ -491,15 +496,12 @@ export function MapCanvas({
         </div>
       )}
 
-      <div className="pointer-events-none absolute right-4 bottom-6 z-20 md:bottom-8">
+      <div className="pointer-events-none absolute right-2 bottom-40 z-20 md:right-5 md:bottom-8">
         <MapControls
-          theme={mapTheme}
           isFullscreen={isFullscreen}
           canFullscreen={canFullscreen}
           onZoomIn={() => mapRef.current?.zoomIn({ duration: prefersReducedMotion() ? 0 : 220 })}
           onZoomOut={() => mapRef.current?.zoomOut({ duration: prefersReducedMotion() ? 0 : 220 })}
-          onRecenter={() => focusOnChapter(highestUnlockedChapter)}
-          onToggleTheme={toggleMapTheme}
           onToggleFullscreen={handleToggleFullscreen}
         />
       </div>

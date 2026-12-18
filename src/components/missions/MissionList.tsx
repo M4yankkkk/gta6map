@@ -67,14 +67,12 @@ export function MissionList({ missions, chapters }: MissionListProps) {
 
   const handleSelectOnMap = (id: string) => {
     setSelectedMissionId(id);
-    if (window.innerWidth < 768) {
-      setMissionListOpen(false);
-    }
+    setMissionListOpen(false);
   };
 
   return (
     <div
-      className="fixed inset-0 z-40 flex justify-end bg-black/55 backdrop-blur-xs"
+      className="fixed inset-0 z-40 flex justify-start bg-black/25 md:pl-24"
       role="dialog"
       aria-modal="true"
       aria-label="Unlocked missions directory"
@@ -82,7 +80,7 @@ export function MissionList({ missions, chapters }: MissionListProps) {
         if (e.target === e.currentTarget) setMissionListOpen(false);
       }}
     >
-      <div className="flex h-full w-full max-w-md flex-col border-l border-slate-400/20 bg-[#090e1a] shadow-2xl">
+      <div className="flex h-full w-full max-w-md flex-col border-r border-slate-400/20 bg-[#090e1a] shadow-2xl">
         <div className="flex items-center justify-between border-b border-slate-800 px-5 py-4">
           <div>
             <h2 className="font-display text-xl font-bold uppercase tracking-wider text-white">

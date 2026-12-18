@@ -68,20 +68,28 @@ body,
   color: var(--accent-cyan) !important;
 }
 
+.vice-hover-popup {
+  pointer-events: none;
+  filter: drop-shadow(0 6px 10px #0005);
+}
+
 .vice-hover-popup .maplibregl-popup-content {
-  background: rgba(8, 12, 22, 0.94);
-  color: var(--text-primary);
-  border: 1px solid rgba(45, 212, 191, 0.32);
-  border-radius: 8px;
-  padding: 6px 10px;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.55);
+  background: #151c21;
+  border-radius: 6px;
+  padding: 9px 16px 11px;
+  text-align: center;
+  box-shadow: none;
   pointer-events: none;
 }
 
 .vice-hover-popup .maplibregl-popup-tip {
-  border-top-color: rgba(8, 12, 22, 0.94) !important;
-  border-bottom-color: rgba(8, 12, 22, 0.94) !important;
+  color: #151c21;
 }
+
+.vice-hover-popup[class*="popup-anchor-bottom"] .maplibregl-popup-tip { border-top-color: currentColor }
+.vice-hover-popup[class*="popup-anchor-top"] .maplibregl-popup-tip { border-bottom-color: currentColor }
+.vice-hover-popup.maplibregl-popup-anchor-left .maplibregl-popup-tip { border-right-color: currentColor }
+.vice-hover-popup.maplibregl-popup-anchor-right .maplibregl-popup-tip { border-left-color: currentColor }
 
 @media (prefers-reduced-motion: reduce) {
   *,

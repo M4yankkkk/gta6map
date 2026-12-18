@@ -1,25 +1,18 @@
-import { Compass, Maximize2, Minimize2, Minus, Moon, Plus, Sun } from "lucide-react";
-import type { MapTheme } from "../../types/atlas";
+import { Maximize2, Minimize2, Minus, Plus } from "lucide-react";
 
 interface MapControlsProps {
-  theme: MapTheme;
   isFullscreen: boolean;
   canFullscreen: boolean;
   onZoomIn: () => void;
   onZoomOut: () => void;
-  onRecenter: () => void;
-  onToggleTheme: () => void;
   onToggleFullscreen: () => void;
 }
 
 export function MapControls({
-  theme,
   isFullscreen,
   canFullscreen,
   onZoomIn,
   onZoomOut,
-  onRecenter,
-  onToggleTheme,
   onToggleFullscreen,
 }: MapControlsProps) {
   const btnClass =
@@ -48,28 +41,6 @@ export function MapControls({
         title="Zoom out"
       >
         <Minus className="h-4 w-4" />
-      </button>
-      <button
-        type="button"
-        onClick={onRecenter}
-        className={btnClass}
-        aria-label="Focus current chapter"
-        title="Focus current chapter"
-      >
-        <Compass className="h-4 w-4" />
-      </button>
-      <button
-        type="button"
-        onClick={onToggleTheme}
-        className={btnClass}
-        aria-label={`Switch to ${theme === "night" ? "day" : "night"} map style`}
-        title={`Switch to ${theme === "night" ? "day" : "night"} map style`}
-      >
-        {theme === "night" ? (
-          <Sun className="h-4 w-4 text-[#f5b942]" />
-        ) : (
-          <Moon className="h-4 w-4 text-[#2dd4bf]" />
-        )}
       </button>
       {canFullscreen && (
         <button

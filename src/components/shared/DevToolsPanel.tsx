@@ -35,7 +35,7 @@ export function DevToolsPanel({
   };
 
   return (
-    <div className="fixed bottom-4 left-4 z-30 hidden sm:block">
+    <div className="fixed bottom-10 left-4 z-30 hidden md:block">
       {!open ? (
         <button
           type="button"
