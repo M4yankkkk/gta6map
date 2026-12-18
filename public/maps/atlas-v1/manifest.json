@@ -1,0 +1,34 @@
+{
+  "id": "atlas-v1",
+  "version": "1.0.0",
+  "attribution": "Map imagery: Rockstar Games (local GTAVIMap day.pmtiles)",
+  "projection": "web-mercator",
+  "bounds": [
+    [
+      -1.40625,
+      0
+    ],
+    [
+      0,
+      1.4061088
+    ]
+  ],
+  "initialCenter": [
+    -0.97,
+    0.27
+  ],
+  "minZoom": 9.5,
+  "maxZoom": 17,
+  "nativeMaxZoom": 17,
+  "styles": {
+    "night": "/maps/atlas-v1/styles/night.json",
+    "day": "/maps/atlas-v1/styles/day.json"
+  },
+  "districts": "/maps/atlas-v1/geojson/districts.geojson",
+  "territories": "/maps/atlas-v1/geojson/territories.geojson",
+  "fogMasks": "/maps/atlas-v1/geojson/fog-masks.json",
+  "coordinateSystem": {
+    "units": "synthetic-web-mercator-degrees",
+    "transformNote": "Synthetic lon [-1.40625, 0], lat [0, 1.4061088] matching day.pmtiles tile pyramid (256px raster JPG, z8-z17)."
+  }
+}

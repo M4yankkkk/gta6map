@@ -1,0 +1,209 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "d-lento-harbor",
+        "name": "Key Lento Harbor",
+        "subtitle": "Southern Key",
+        "chapterId": 1,
+        "territoryId": "key-lento"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.955,
+          0.275
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "d-lento-airfield",
+        "name": "Key Lento Airfield",
+        "subtitle": "Western Strip",
+        "chapterId": 1,
+        "territoryId": "key-lento"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.995,
+          0.255
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "d-overseas-span",
+        "name": "Leonida Keys Span",
+        "subtitle": "Overseas Causeway",
+        "chapterId": 2,
+        "territoryId": "leonida-keys"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.74,
+          0.245
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "d-eastern-keys",
+        "name": "Bahia Cay",
+        "subtitle": "Eastern Keys",
+        "chapterId": 2,
+        "territoryId": "leonida-keys"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.61,
+          0.32
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "d-gellhorn-port",
+        "name": "Port Gellhorn",
+        "subtitle": "Western Bayfront",
+        "chapterId": 3,
+        "territoryId": "port-gellhorn"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.91,
+          0.655
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "d-gellhorn-north",
+        "name": "Gellhorn Cove",
+        "subtitle": "Northwest Harbour",
+        "chapterId": 3,
+        "territoryId": "port-gellhorn"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.95,
+          0.89
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "d-grassrivers-south",
+        "name": "Grassrivers Delta",
+        "subtitle": "Southern Wetlands",
+        "chapterId": 4,
+        "territoryId": "grassrivers"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.71,
+          0.45
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "d-grassrivers-central",
+        "name": "Sawgrass Basin",
+        "subtitle": "Central Marsh",
+        "chapterId": 4,
+        "territoryId": "grassrivers"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.76,
+          0.66
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "d-lake-leonida",
+        "name": "Ambrosia & Lake Leonida",
+        "subtitle": "Inland Basin",
+        "chapterId": 5,
+        "territoryId": "ambrosia"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.6,
+          0.92
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "d-mount-kalaga",
+        "name": "North Highlands",
+        "subtitle": "Kalaga Ridge",
+        "chapterId": 5,
+        "territoryId": "ambrosia"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.72,
+          1.12
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "d-vice-beach",
+        "name": "Vice Beach",
+        "subtitle": "Oceanfront Strip",
+        "chapterId": 6,
+        "territoryId": "vice-city"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.39,
+          0.66
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "d-vice-downtown",
+        "name": "Downtown Vice City",
+        "subtitle": "Metro & Airport",
+        "chapterId": 6,
+        "territoryId": "vice-city"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.54,
+          0.62
+        ]
+      }
+    }
+  ]
+}

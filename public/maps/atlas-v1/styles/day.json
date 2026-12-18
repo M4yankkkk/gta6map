@@ -1,0 +1,37 @@
+{
+  "version": 8,
+  "name": "Vice Atlas Day",
+  "sprite": "/maps/atlas-v1/sprites/atlas",
+  "glyphs": "/maps/atlas-v1/glyphs/{fontstack}/{range}.pbf",
+  "sources": {
+    "basemap": {
+      "type": "raster",
+      "url": "pmtiles:///maps/atlas-v1/tiles/day.pmtiles",
+      "tileSize": 256,
+      "minzoom": 8,
+      "maxzoom": 17,
+      "attribution": "Map imagery: Rockstar Games"
+    }
+  },
+  "layers": [
+    {
+      "id": "ocean-background",
+      "type": "background",
+      "paint": {
+        "background-color": "#3a7691"
+      }
+    },
+    {
+      "id": "basemap-raster",
+      "type": "raster",
+      "source": "basemap",
+      "paint": {
+        "raster-brightness-min": 0,
+        "raster-brightness-max": 1,
+        "raster-contrast": 0.04,
+        "raster-saturation": 0.05,
+        "raster-fade-duration": 150
+      }
+    }
+  ]
+}

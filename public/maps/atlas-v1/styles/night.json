@@ -1,0 +1,37 @@
+{
+  "version": 8,
+  "name": "Vice Atlas Night",
+  "sprite": "/maps/atlas-v1/sprites/atlas",
+  "glyphs": "/maps/atlas-v1/glyphs/{fontstack}/{range}.pbf",
+  "sources": {
+    "basemap": {
+      "type": "raster",
+      "url": "pmtiles:///maps/atlas-v1/tiles/day.pmtiles",
+      "tileSize": 256,
+      "minzoom": 8,
+      "maxzoom": 17,
+      "attribution": "Map imagery: Rockstar Games"
+    }
+  },
+  "layers": [
+    {
+      "id": "ocean-background",
+      "type": "background",
+      "paint": {
+        "background-color": "#060d18"
+      }
+    },
+    {
+      "id": "basemap-raster",
+      "type": "raster",
+      "source": "basemap",
+      "paint": {
+        "raster-brightness-min": 0,
+        "raster-brightness-max": 0.62,
+        "raster-contrast": 0.22,
+        "raster-saturation": -0.2,
+        "raster-fade-duration": 150
+      }
+    }
+  ]
+}

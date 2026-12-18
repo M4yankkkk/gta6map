@@ -1,0 +1,68 @@
+[
+  {
+    "id": 1,
+    "romanNumeral": "I",
+    "title": "Small Beginnings",
+    "regionName": "Key Lento",
+    "introduction": "Establish your crew on the isolated southern island of Key Lento. Decode local harbor signals and clear your first operations to open the bridge east.",
+    "minRP": 0,
+    "territoryIds": ["key-lento"],
+    "focusBounds": [[-1.08, 0.19], [-0.85, 0.35]],
+    "accentColor": "#2dd4bf"
+  },
+  {
+    "id": 2,
+    "romanNumeral": "II",
+    "title": "Breaking In",
+    "regionName": "Leonida Keys",
+    "introduction": "Cross the overseas span into the Leonida Keys archipelago. Track coastal telemetry across the barrier islands to reach the mainland.",
+    "minRP": 300,
+    "territoryIds": ["leonida-keys"],
+    "focusBounds": [[-0.86, 0.18], [-0.46, 0.43]],
+    "accentColor": "#38bdf8"
+  },
+  {
+    "id": 3,
+    "romanNumeral": "III",
+    "title": "Dirty Business",
+    "regionName": "Port Gellhorn",
+    "introduction": "Push up the western bayfront into Port Gellhorn. Audit shipping manifests, dockside terminals, and industrial relay nodes.",
+    "minRP": 750,
+    "territoryIds": ["port-gellhorn"],
+    "focusBounds": [[-1.08, 0.40], [-0.81, 0.95]],
+    "accentColor": "#f5b942"
+  },
+  {
+    "id": 4,
+    "romanNumeral": "IV",
+    "title": "Off the Grid",
+    "regionName": "Grassrivers",
+    "introduction": "Venture inland into the Grassrivers wetlands and Sawgrass Basin. Uncover isolated relay stations hidden across the marsh.",
+    "minRP": 1500,
+    "territoryIds": ["grassrivers"],
+    "focusBounds": [[-0.85, 0.36], [-0.62, 0.74]],
+    "accentColor": "#34d399"
+  },
+  {
+    "id": 5,
+    "romanNumeral": "V",
+    "title": "Vice & Power",
+    "regionName": "Ambrosia",
+    "introduction": "Advance north into Ambrosia, Lake Leonida, and the Kalaga Highlands. High-value systems guard the inland industrial basin.",
+    "minRP": 2300,
+    "territoryIds": ["ambrosia"],
+    "focusBounds": [[-0.98, 0.74], [-0.40, 1.22]],
+    "accentColor": "#c084fc"
+  },
+  {
+    "id": 6,
+    "romanNumeral": "VI",
+    "title": "One Last Score",
+    "regionName": "Vice City",
+    "introduction": "All remaining fog lifts across Vice City, Vice Beach, Venetian Islands, and Downtown. Complete the final Vice Vault operation to finish the campaign.",
+    "minRP": 3200,
+    "territoryIds": ["vice-city"],
+    "focusBounds": [[-0.72, 0.45], [-0.32, 0.88]],
+    "accentColor": "#ff4f8b"
+  }
+]

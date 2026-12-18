@@ -1,0 +1,96 @@
+@import "tailwindcss";
+@import "@fontsource/barlow-condensed/600.css";
+@import "@fontsource/barlow-condensed/700.css";
+@import "@fontsource/space-grotesk/400.css";
+@import "@fontsource/space-grotesk/500.css";
+@import "@fontsource/space-grotesk/600.css";
+@import "@fontsource/space-grotesk/700.css";
+@import "@fontsource/jetbrains-mono/400.css";
+@import "@fontsource/jetbrains-mono/500.css";
+@import "@fontsource/jetbrains-mono/600.css";
+
+:root {
+  --bg-abyss: #060911;
+  --bg-ocean: #07101f;
+  --bg-hud: rgba(9, 14, 26, 0.86);
+  --bg-panel: rgba(11, 17, 32, 0.94);
+  --border-subtle: rgba(148, 163, 184, 0.16);
+  --border-strong: rgba(255, 79, 139, 0.35);
+  --text-primary: #f3efe6;
+  --text-secondary: #a8b3c7;
+  --text-muted: #6f7c94;
+  --accent-coral: #ff4f8b;
+  --accent-cyan: #2dd4bf;
+  --accent-amber: #f5b942;
+  --accent-emerald: #34d399;
+  --font-display: "Barlow Condensed", sans-serif;
+  --font-sans: "Space Grotesk", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-sans);
+  background-color: var(--bg-abyss);
+  color: var(--text-primary);
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* MapLibre overrides to match Coastal Neon Cartography */
+.maplibregl-ctrl-attrib {
+  background: rgba(6, 9, 17, 0.78) !important;
+  color: var(--text-secondary) !important;
+  border: 1px solid var(--border-subtle) !important;
+  border-radius: 6px !important;
+  font-size: 11px !important;
+  padding: 2px 8px !important;
+  backdrop-filter: blur(8px);
+}
+
+.maplibregl-ctrl-attrib a {
+  color: var(--accent-cyan) !important;
+}
+
+.vice-hover-popup .maplibregl-popup-content {
+  background: rgba(8, 12, 22, 0.94);
+  color: var(--text-primary);
+  border: 1px solid rgba(45, 212, 191, 0.32);
+  border-radius: 8px;
+  padding: 6px 10px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.55);
+  pointer-events: none;
+}
+
+.vice-hover-popup .maplibregl-popup-tip {
+  border-top-color: rgba(8, 12, 22, 0.94) !important;
+  border-bottom-color: rgba(8, 12, 22, 0.94) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+

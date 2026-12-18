@@ -1,0 +1,13 @@
+node_modules/
+dist/
+dist-ssr/
+*.local
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+
+# Exclude large basemap PMTiles archives
+*.pmtiles
+pmtiles/
+public/maps/*/tiles/

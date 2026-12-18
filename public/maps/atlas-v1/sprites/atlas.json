@@ -1,0 +1,114 @@
+{
+  "marker-web-avail": {
+    "x": 0,
+    "y": 0,
+    "width": 36,
+    "height": 36,
+    "pixelRatio": 1
+  },
+  "marker-web-solved": {
+    "x": 56,
+    "y": 0,
+    "width": 36,
+    "height": 36,
+    "pixelRatio": 1
+  },
+  "marker-crypto-avail": {
+    "x": 112,
+    "y": 0,
+    "width": 36,
+    "height": 36,
+    "pixelRatio": 1
+  },
+  "marker-crypto-solved": {
+    "x": 168,
+    "y": 0,
+    "width": 36,
+    "height": 36,
+    "pixelRatio": 1
+  },
+  "marker-forensics-avail": {
+    "x": 224,
+    "y": 0,
+    "width": 36,
+    "height": 36,
+    "pixelRatio": 1
+  },
+  "marker-forensics-solved": {
+    "x": 280,
+    "y": 0,
+    "width": 36,
+    "height": 36,
+    "pixelRatio": 1
+  },
+  "marker-rev-avail": {
+    "x": 0,
+    "y": 56,
+    "width": 36,
+    "height": 36,
+    "pixelRatio": 1
+  },
+  "marker-rev-solved": {
+    "x": 56,
+    "y": 56,
+    "width": 36,
+    "height": 36,
+    "pixelRatio": 1
+  },
+  "marker-pwn-avail": {
+    "x": 112,
+    "y": 56,
+    "width": 36,
+    "height": 36,
+    "pixelRatio": 1
+  },
+  "marker-pwn-solved": {
+    "x": 168,
+    "y": 56,
+    "width": 36,
+    "height": 36,
+    "pixelRatio": 1
+  },
+  "marker-osint-avail": {
+    "x": 224,
+    "y": 56,
+    "width": 36,
+    "height": 36,
+    "pixelRatio": 1
+  },
+  "marker-osint-solved": {
+    "x": 280,
+    "y": 56,
+    "width": 36,
+    "height": 36,
+    "pixelRatio": 1
+  },
+  "marker-misc-avail": {
+    "x": 0,
+    "y": 112,
+    "width": 36,
+    "height": 36,
+    "pixelRatio": 1
+  },
+  "marker-misc-solved": {
+    "x": 56,
+    "y": 112,
+    "width": 36,
+    "height": 36,
+    "pixelRatio": 1
+  },
+  "marker-selected-halo": {
+    "x": 112,
+    "y": 112,
+    "width": 52,
+    "height": 52,
+    "pixelRatio": 1
+  },
+  "cluster-badge": {
+    "x": 168,
+    "y": 112,
+    "width": 38,
+    "height": 38,
+    "pixelRatio": 1
+  }
+}
