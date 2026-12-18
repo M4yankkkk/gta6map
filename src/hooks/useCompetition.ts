@@ -26,6 +26,8 @@ export function useProgress() {
   return useQuery({
     queryKey: queryKeys.progress,
     queryFn: () => competitionAdapter.getProgress(),
+    // A storage refresh can also change the local roster or rival standings.
+    structuralSharing: false,
   });
 }
 

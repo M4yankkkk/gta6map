@@ -402,7 +402,7 @@ export function MapCanvas({
     if (!focusChapterRequest || !isReadyRef.current) return;
     focusOnChapter(focusChapterRequest);
     requestFocusChapter(null);
-  }, [focusChapterRequest, focusOnChapter, requestFocusChapter]);
+  }, [focusChapterRequest, focusOnChapter, requestFocusChapter, isLoading]);
 
   // Fullscreen listener
   useEffect(() => {

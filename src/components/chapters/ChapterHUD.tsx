@@ -1,5 +1,6 @@
+import { useNavigate } from "react-router-dom";
 import { useRef, useState } from "react";
-import { BookOpen, Check, ChevronDown, ChevronUp, Crosshair, Lock, Menu, Moon, Sun, Users, X } from "lucide-react";
+import { BookOpen, Check, ChevronDown, ChevronUp, Crosshair, Lock, Menu, Moon, Sun, Trophy, Users, X } from "lucide-react";
 import { getNextChapterProgress } from "../../lib/progression/eligibility";
 import { useUIStore } from "../../stores/uiStore";
 import type { Chapter, MissionSummary, Progress } from "../../types/competition";
@@ -22,7 +23,7 @@ function MapGlyph() {
 export function ChapterHUD({ chapters, progress, missions }: ChapterHUDProps) {
   const { setMissionListOpen, requestFocusChapter, setSelectedMissionId, mapTheme, toggleMapTheme } = useUIStore();
   const [expanded, setExpanded] = useState(false);
-  const [panel, setPanel] = useState<"Intel" | "Crew">("Intel");
+  const navigate = useNavigate();
   const dock = useRef<HTMLElement>(null);
   const dialog = useRef<HTMLDialogElement>(null);
   const stage = progress.highestUnlockedChapter;
@@ -38,8 +39,7 @@ export function ChapterHUD({ chapters, progress, missions }: ChapterHUDProps) {
     dialog.current?.close();
   }
 
-  function showPanel(name: typeof panel) {
-    setPanel(name);
+  function showIntel() {
     setExpanded(false);
     dialog.current?.showModal();
   }
@@ -54,8 +54,9 @@ export function ChapterHUD({ chapters, progress, missions }: ChapterHUDProps) {
   const actions = [
     { icon: MapGlyph, label: "Map", run: () => current && focus(current) },
     { icon: Crosshair, label: "Missions", run: openMissions },
-    { icon: BookOpen, label: "Intel", run: () => showPanel("Intel") },
-    { icon: Users, label: "Crew", run: () => showPanel("Crew") },
+    { icon: BookOpen, label: "Intel", run: showIntel },
+    { icon: Users, label: "Crew", run: () => navigate("/crew") },
+    { icon: Trophy, label: "Leaderboard", run: () => navigate("/leaderboard") },
     { icon: mapTheme === "night" ? Sun : Moon, label: mapTheme === "night" ? "Day mode" : "Night mode", run: toggleMapTheme },
   ];
 
@@ -113,22 +114,19 @@ export function ChapterHUD({ chapters, progress, missions }: ChapterHUDProps) {
         </div>
       </section>
 
-      <dialog ref={dialog} className="hud-glass atlas-panel" aria-label={panel}
+      <dialog ref={dialog} className="hud-glass atlas-panel" aria-label="Intel"
         onClick={e => { if (e.target === e.currentTarget) dialog.current?.close(); }}>
         <div className="p-5">
           <div className="mb-4 flex items-center justify-between">
-            <h2 className="font-display text-2xl font-bold uppercase">{panel === "Crew" ? progress.crewName : "Chapter intel"}</h2>
+            <h2 className="font-display text-2xl font-bold uppercase">Chapter intel</h2>
             <button className="p-2" aria-label="Close" onClick={() => dialog.current?.close()}><X size={18} /></button>
           </div>
-          {panel === "Crew" && <p className="mb-4 text-sm text-amber-300">{progress.totalRP.toLocaleString()} RP · {solved} missions solved</p>}
           {chapters.map(ch => {
-            const local = missions.filter(m => m.chapterId === ch.id);
             return (
               <button key={ch.id} disabled={ch.id > stage} onClick={() => focus(ch)}
                 className="block w-full border-t border-white/10 py-3 text-left text-sm enabled:hover:text-teal-300 disabled:text-slate-400">
                 <strong>{ch.romanNumeral} · {ch.regionName}</strong>
                 {ch.id > stage ? <span className="float-right">{ch.minRP.toLocaleString()} RP</span> :
-                  panel === "Crew" ? <span className="float-right">{local.filter(m => m.solved).length}/{local.length}</span> :
                   <span className="mt-1 block text-xs leading-relaxed text-slate-300">{ch.introduction}</span>}
               </button>
             );

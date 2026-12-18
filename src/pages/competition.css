@@ -1,0 +1,85 @@
+.competition { color: white }
+.competition .mission-backdrop { opacity: .38 }
+.competition .mission-backdrop .location-image { filter: blur(3px) }
+.crew-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  background: #0e1418;
+  border-block: 1px solid #ffffff17;
+  padding: 16px 0;
+  margin: 24px 0;
+}
+.crew-stats div { display: grid; gap: 4px }
+.crew-stats div + div { border-left: 1px solid #ffffff21 }
+.crew-stats strong { font: 700 32px/1 var(--font-display) }
+.crew-stats span, .standings thead {
+  font: 500 11px/1.5 var(--font-mono);
+  color: #bfccd3;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+}
+.crew-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-block: 15px;
+  font-size: 14px;
+  border-bottom: 1px solid #ffffff16;
+}
+.crew-avatar {
+  background: #35283c;
+  color: #ff9fc6;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  font: 700 20px var(--font-display);
+}
+.standings { width: 100%; font-size: 14px }
+.standings :is(td,th) { padding: 13px 14px; text-align: right; border-bottom: 1px solid #ffffff14 }
+.standings :is(td,th):first-child { width: 86px; text-align: center }
+.standings :is(td,th):nth-child(2) { text-align: left }
+.standings td { font: 500 13px var(--font-mono) }
+.standings td:last-child { color: #ffd26c }
+.standings td svg { display: inline; color: #ffce64 }
+.standings tr:nth-child(2) svg { color: #d1d9e5 }
+.standings tr:nth-child(3) svg { color: #eea478 }
+.standings tr[data-own=true] { background: #35283c; box-shadow: inset 3px 0 #ff9fc6 }
+.demo-auth { display: grid; gap: 18px }
+.demo-auth label { display: grid; gap: 6px; font-size: 14px; font-weight: 600 }
+.demo-auth input {
+  background: #0e1418;
+  border: 1px solid #ffffff29;
+  border-radius: 4px;
+  height: 44px;
+  width: 100%;
+  padding-inline: 12px;
+  font-size: 16px;
+  font-weight: 400;
+}
+.demo-auth input[name=password] { padding-right: 44px }
+@media (max-width: 540px) {
+  .competition .mission-sheet { padding: 22px 14px }
+  .crew-stats { margin: 18px 0 }
+  .crew-stats strong { font-size: 26px }
+  .crew-stats span, .standings thead { font-size: 10px }
+  .standings :is(td,th) { padding: 13px 5px }
+  .standings :is(td,th):first-child { width: 44px; white-space: nowrap }
+  .standings td { font-size: 12px }
+}
+
+.auth-screen {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  background: linear-gradient(#14102e40, #1b0e2810), url("../../gta-6-teaser-3840x2160-13559.png") center / cover no-repeat;
+}
+.auth-screen > div { width: 100% }
+.auth-screen nav a {
+  background: #151c21db;
+  padding: 0 14px;
+  border-radius: 4px;
+}
+@media (max-aspect-ratio: 1/1) {
+  .auth-screen { background-position: 18% center }
+}

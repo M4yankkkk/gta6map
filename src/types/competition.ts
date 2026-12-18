@@ -69,6 +69,7 @@ export interface Progress {
   totalRP: number;
   highestUnlockedChapter: ChapterId;
   solvedMissionIds: string[];
+  solvedBy?: Record<string, string>;
   campaignComplete: boolean;
   finalMissionId: string;
 }

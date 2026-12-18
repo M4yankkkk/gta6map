@@ -1,3 +1,4 @@
+import { activePlayer, crewKey, directory } from "./demoAccounts";
 import chaptersRaw from "../../data/chapters.json";
 import missionsRaw from "../../data/missions.mock.json";
 import { FINAL_MISSION_ID, SEED_PROGRESS } from "../../data/seedProgress";
@@ -34,14 +35,17 @@ function delay(ms: number): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
-function readStoredProgress(): Progress {
+export function readStoredProgress(crewId = activePlayer()?.crewId): Progress {
+  const crew = crewId ? directory().crews.find(c => c.id === crewId) : undefined;
+  const seed = { ...SEED_PROGRESS, crewId: crew?.id ?? SEED_PROGRESS.crewId,
+    crewName: crew?.name ?? SEED_PROGRESS.crewName, solvedMissionIds: [] };
   try {
-    const raw = localStorage.getItem(DEMO_STORAGE_KEY);
-    if (!raw) return { ...SEED_PROGRESS, solvedMissionIds: [] };
+    const raw = localStorage.getItem(crewKey(DEMO_STORAGE_KEY, crewId));
+    if (!raw) return seed;
     const parsed = JSON.parse(raw) as Partial<Progress>;
     return {
-      crewId: parsed.crewId ?? SEED_PROGRESS.crewId,
-      crewName: parsed.crewName ?? SEED_PROGRESS.crewName,
+      crewId: parsed.crewId ?? seed.crewId,
+      crewName: parsed.crewName ?? seed.crewName,
       totalRP: typeof parsed.totalRP === "number" ? parsed.totalRP : 0,
       highestUnlockedChapter:
         parsed.highestUnlockedChapter &&
@@ -52,17 +56,18 @@ function readStoredProgress(): Progress {
       solvedMissionIds: Array.isArray(parsed.solvedMissionIds)
         ? parsed.solvedMissionIds
         : [],
+      solvedBy: parsed.solvedBy ?? {},
       campaignComplete: Boolean(parsed.campaignComplete),
       finalMissionId: parsed.finalMissionId ?? FINAL_MISSION_ID,
     };
   } catch {
-    return { ...SEED_PROGRESS, solvedMissionIds: [] };
+    return seed;
   }
 }
 
 function writeStoredProgress(progress: Progress): void {
   try {
-    localStorage.setItem(DEMO_STORAGE_KEY, JSON.stringify(progress));
+    localStorage.setItem(crewKey(DEMO_STORAGE_KEY), JSON.stringify(progress));
   } catch {
     // Ignore storage quota errors in restricted contexts
   }
@@ -70,7 +75,7 @@ function writeStoredProgress(progress: Progress): void {
 
 export function getAcknowledgedChapter(): ChapterId {
   try {
-    const raw = localStorage.getItem(DEMO_ACK_KEY);
+    const raw = localStorage.getItem(crewKey(DEMO_ACK_KEY));
     const num = Number(raw);
     if (num >= 1 && num <= 6) return num as ChapterId;
   } catch {
@@ -81,7 +86,7 @@ export function getAcknowledgedChapter(): ChapterId {
 
 export function setAcknowledgedChapter(chapterId: ChapterId): void {
   try {
-    localStorage.setItem(DEMO_ACK_KEY, String(chapterId));
+    localStorage.setItem(crewKey(DEMO_ACK_KEY), String(chapterId));
   } catch {
     // Ignore
   }
@@ -194,6 +199,7 @@ export class MockCompetitionAdapter implements CompetitionAdapter {
         totalRP: nextRP,
         highestUnlockedChapter: nextChapter,
         solvedMissionIds: nextSolved,
+        solvedBy: { ...progress.solvedBy, [mission.id]: activePlayer()?.name ?? "Guest" },
         campaignComplete:
           progress.campaignComplete || mission.id === progress.finalMissionId,
       };
@@ -212,7 +218,8 @@ export class MockCompetitionAdapter implements CompetitionAdapter {
 
   // Dev/Demo-only controls
   async resetProgress(): Promise<Progress> {
-    const fresh: Progress = { ...SEED_PROGRESS, solvedMissionIds: [] };
+    const { crewId, crewName } = readStoredProgress();
+    const fresh: Progress = { ...SEED_PROGRESS, crewId, crewName, solvedMissionIds: [] };
     writeStoredProgress(fresh);
     setAcknowledgedChapter(1);
     return fresh;
