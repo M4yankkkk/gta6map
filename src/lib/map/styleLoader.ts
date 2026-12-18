@@ -41,6 +41,9 @@ export interface LoadedAtlasAssets {
 function toOriginUrl(pathOrUrl: string): string {
   if (pathOrUrl.startsWith("pmtiles://")) {
     const inner = pathOrUrl.slice("pmtiles://".length);
+    if (/^https?:\/\//i.test(inner)) {
+      return pathOrUrl;
+    }
     const normalized = inner.startsWith("/") ? inner : `/${inner}`;
     return `pmtiles://${window.location.origin}${normalized}`;
   }
@@ -87,6 +90,12 @@ export async function loadAtlasStyle(
     style.glyphs = toOriginUrl(style.glyphs);
   }
   if (style.sources) {
+    const pmtilesOverride = import.meta.env.VITE_PMTILES_URL?.trim();
+    if (pmtilesOverride && style.sources.basemap) {
+      style.sources.basemap.url = pmtilesOverride.startsWith("pmtiles://")
+        ? pmtilesOverride
+        : `pmtiles://${pmtilesOverride}`;
+    }
     for (const src of Object.values(style.sources)) {
       if (typeof src.url === "string") {
         src.url = toOriginUrl(src.url);
