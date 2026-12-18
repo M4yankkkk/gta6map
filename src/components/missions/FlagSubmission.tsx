@@ -44,31 +44,31 @@ export function FlagSubmission({
 
   return (
     <section
-      className="rounded-2xl border border-slate-700/60 bg-[#0b1120]/90 p-5"
+      className="mt-6 border-t border-white/10 pt-5"
       aria-labelledby="flag-submit-heading"
     >
-      <div className="flex items-center justify-between gap-2">
+      <div className="flex flex-wrap items-center justify-between gap-2">
         <h2
           id="flag-submit-heading"
-          className="flex items-center gap-2 font-display text-lg font-bold uppercase tracking-wider text-white"
+          className="mission-section flex items-center gap-2"
         >
-          <Flag className="h-4 w-4 text-[#ff4f8b]" />
+          <Flag className="h-4 w-4 text-[#ff9fc6]" />
           Flag Submission
         </h2>
         <span className="font-mono-tech text-[11px] text-slate-400">
-          Demo flag: <code className="text-[#2dd4bf]">DEMO&#123;solve&#125;</code>
+          Demo flag: <code className="text-pink-200">DEMO&#123;solve&#125;</code>
         </span>
       </div>
 
       {solved && lastResult?.status !== "correct" ? (
-        <div className="mt-4 flex items-center gap-2.5 rounded-xl border border-emerald-400/35 bg-emerald-500/10 p-4 text-sm text-emerald-300">
+        <div className="mt-4 flex items-center gap-2.5 rounded border border-emerald-400/35 bg-emerald-500/10 p-4 text-sm text-emerald-300">
           <CheckCircle2 className="h-5 w-5 shrink-0" />
           <span>
             Mission already solved. Points have been credited to your crew.
           </span>
         </div>
       ) : (
-        <form onSubmit={handleSubmit} className="mt-4 flex flex-col gap-3 sm:flex-row">
+        <form onSubmit={handleSubmit} className="mt-4 flex flex-col gap-3">
           <label htmlFor="flag-input" className="sr-only">
             Mission flag
           </label>
@@ -79,12 +79,12 @@ export function FlagSubmission({
             onChange={(e) => setFlagInput(e.target.value)}
             placeholder="Enter flag (e.g. DEMO{solve})"
             disabled={solved || submitMutation.isPending}
-            className="h-11 flex-1 rounded-lg border border-slate-700 bg-[#060911] px-3.5 font-mono-tech text-sm text-slate-100 placeholder:text-slate-500 focus:border-[#2dd4bf] focus:outline-none disabled:opacity-50"
+            className="mission-input px-3 font-mono-tech disabled:opacity-50"
           />
           <button
             type="submit"
             disabled={solved || submitMutation.isPending || !flagInput.trim()}
-            className="inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-[#ff4f8b] px-5 text-sm font-semibold text-white transition hover:bg-[#ff669b] disabled:cursor-not-allowed disabled:opacity-50"
+            className="mission-action h-11 text-sm disabled:cursor-not-allowed disabled:opacity-60"
           >
             {submitMutation.isPending ? (
               <>
@@ -98,9 +98,9 @@ export function FlagSubmission({
         </form>
       )}
 
-      <div className="mt-3" aria-live="polite">
+      <div className="mt-3 empty:hidden" aria-live="polite">
         {lastResult?.status === "correct" && (
-          <div className="space-y-3 rounded-xl border border-emerald-400/40 bg-emerald-500/12 p-4 text-sm text-emerald-200">
+          <div className="space-y-3 rounded border border-emerald-400/40 bg-emerald-500/12 p-4 text-sm text-emerald-200">
             <div className="flex items-center gap-2 font-semibold">
               <CheckCircle2 className="h-5 w-5 text-emerald-400" />
               <span>
@@ -110,9 +110,9 @@ export function FlagSubmission({
             </div>
 
             {unlockedChapterObj && (
-              <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[#ff4f8b]/40 bg-[#090e1a]/80 p-3">
+              <div className="flex flex-wrap items-center justify-between gap-3 rounded border border-[#ff4f8b]/40 bg-[#090e1a]/80 p-3">
                 <div>
-                  <p className="font-mono-tech text-xs uppercase tracking-wider text-[#ff4f8b]">
+                  <p className="font-mono-tech text-xs uppercase tracking-wider text-[#ff9fc6]">
                     New Chapter Unlocked
                   </p>
                   <p className="font-display text-lg font-bold uppercase text-white">
@@ -125,7 +125,7 @@ export function FlagSubmission({
                   onClick={() =>
                     requestFocusChapter(unlockedChapterObj.id as ChapterId)
                   }
-                  className="inline-flex h-10 items-center gap-1.5 rounded-lg bg-[#2dd4bf] px-3.5 text-xs font-bold uppercase tracking-wider text-[#060911] hover:bg-[#5eead4]"
+                  className="inline-flex h-10 items-center gap-1.5 rounded bg-[#2dd4bf] px-3.5 text-xs font-bold uppercase tracking-wider text-[#060911] hover:bg-[#5eead4]"
                 >
                   <Compass className="h-4 w-4" />
                   Explore Chapter {unlockedChapterObj.romanNumeral}
@@ -136,7 +136,7 @@ export function FlagSubmission({
         )}
 
         {lastResult && lastResult.status !== "correct" && (
-          <div className="flex items-center gap-2 rounded-xl border border-rose-400/40 bg-rose-500/10 p-3.5 text-sm text-rose-200">
+          <div className="flex items-center gap-2 rounded border border-rose-400/40 bg-rose-500/10 p-3.5 text-sm text-rose-200">
             <AlertCircle className="h-4 w-4 shrink-0 text-rose-400" />
             <span>{lastResult.message}</span>
           </div>

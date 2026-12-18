@@ -8,8 +8,11 @@ test.describe("SHERLOCKED 3.0", () => {
 
     // HUD visible with Chapter I and 0 RP, and map finishes initializing
     await expect(page.getByRole("heading", { name: "SHERLOCKED 3.0" })).toBeVisible();
+    await page.getByRole("button", { name: "Progress", exact: true }).click();
     await expect(page.getByRole("region", { name: "Campaign progress" }).getByText("0 RP", { exact: true })).toBeVisible();
     await expect(page.getByText("0/4", { exact: true })).toBeVisible();
+    await page.getByRole("button", { name: "Collapse progress" }).click();
+    await expect(page.getByRole("region", { name: "Campaign progress" })).toBeHidden();
     await expect(page.getByText("Initializing SHERLOCKED 3.0…")).toBeHidden({ timeout: 15000 });
     await page.waitForTimeout(600);
     await page.screenshot({
@@ -39,8 +42,10 @@ test.describe("SHERLOCKED 3.0", () => {
 
     // Return to map and verify 100 RP persisted across reload
     await page.getByRole("link", { name: "Back to Map" }).click();
+    await page.getByRole("button", { name: "Progress", exact: true }).click();
     await expect(page.getByRole("region", { name: "Campaign progress" }).getByText("100 RP", { exact: true })).toBeVisible();
     await page.reload();
+    await page.getByRole("button", { name: "Progress", exact: true }).click();
     await expect(page.getByRole("region", { name: "Campaign progress" }).getByText("100 RP", { exact: true })).toBeVisible();
   });
 
@@ -110,4 +115,59 @@ test("chapter overview opens geographic detail and keeps future chapters locked"
   await current.click();
   await expect(current).toBeHidden();
   await expect(locked).toBeVisible();
+});
+
+test("mission directory filters, attachment inspection and hints", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Missions", exact: true }).click();
+  const directory = page.getByRole("dialog", { name: "Mission Directory" });
+  await expect(directory).toBeVisible();
+  await page.screenshot({ path: "test-results/directory.png" });
+  await directory.getByRole("searchbox").fill("harbor beacon");
+  await directory.getByRole("combobox").selectOption("crypto");
+  await directory.getByText("Clear filters").click();
+  await directory.getByRole("button", { name: "Available" }).click();
+  await directory.getByRole("combobox").selectOption("web");
+  await expect(directory.getByText("Harbor Beacon")).toBeVisible();
+  await directory.getByRole("link", { name: "Open" }).first().click();
+  await page.getByRole("button", { name: "Inspect" }).click();
+  await expect(page.getByText(/HTTP\/1.1 200 OK/)).toBeVisible();
+  await page.getByRole("button", { name: /Reveal/ }).click();
+  await expect(page.getByText(/Look at custom/)).toBeVisible();
+  await expect(page.locator("code").getByText("X-Station-*")).toBeVisible();
+  await page.screenshot({ path: "test-results/briefing.png", fullPage: true });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.screenshot({ path: "test-results/briefing-mobile.png", fullPage: true });
+  await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
+  await page.getByRole("link", { name: "Back to Map" }).click();
+  await page.getByRole("button", { name: "Missions", exact: true }).click();
+  await directory.getByRole("combobox").selectOption("all");
+  await page.screenshot({ path: "test-results/directory-mobile.png" });
+  await page.keyboard.press("Escape");
+  await expect(directory).toBeHidden();
+});
+
+test("chapter unlock offers the new region below the map title", async ({ page }) => {
+  await page.addInitScript(() => {
+    localStorage.setItem("vice-city-ctf.demo-progress.v1", JSON.stringify({
+      totalRP: 200, highestUnlockedChapter: 1, solvedMissionIds: ["ch1-02", "ch1-03"],
+    }));
+  });
+  await page.goto("/missions/ch1-01");
+  await page.getByLabel("Mission flag").fill("DEMO{solve}");
+  await page.getByRole("button", { name: "Submit Flag" }).click();
+  await expect(page.getByText(/Flag accepted!/)).toBeVisible();
+  await page.getByRole("link", { name: "Back to Map" }).click();
+  const reveal = page.getByRole("region", { name: "Chapter II unlocked" });
+  await expect(reveal.getByRole("heading", { name: "Breaking In" })).toBeVisible();
+  await expect(page.getByText("Initializing SHERLOCKED 3.0…")).toBeHidden();
+  for (const width of [1280, 390]) {
+    await page.setViewportSize({ width, height: 844 });
+    const brand = (await page.getByText("Operation Sundown", { exact: true }).boundingBox())!;
+    await expect(reveal).toBeInViewport({ ratio: 1 });
+    expect((await reveal.boundingBox())!.y).toBeGreaterThan(brand.y + brand.height);
+    await page.screenshot({ path: `test-results/reveal-${width}.png` });
+  }
+  await reveal.getByRole("button", { name: "Explore Leonida Keys" }).click();
+  await expect(reveal).toBeHidden();
 });

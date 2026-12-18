@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { BookOpen, Check, Crosshair, Lock, Map, Menu, Moon, Sun, Users, X } from "lucide-react";
+import { BookOpen, Check, ChevronDown, ChevronUp, Crosshair, Lock, Menu, Moon, Sun, Users, X } from "lucide-react";
 import { getNextChapterProgress } from "../../lib/progression/eligibility";
 import { useUIStore } from "../../stores/uiStore";
 import type { Chapter, MissionSummary, Progress } from "../../types/competition";
@@ -11,10 +11,19 @@ interface ChapterHUDProps {
   missions: MissionSummary[];
 }
 
+function MapGlyph() {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M1 1.5 11 5v17.5L1 19zm12 3.5 10-3.5V19l-10 3.5z" />
+    </svg>
+  );
+}
+
 export function ChapterHUD({ chapters, progress, missions }: ChapterHUDProps) {
   const { setMissionListOpen, requestFocusChapter, setSelectedMissionId, mapTheme, toggleMapTheme } = useUIStore();
   const [expanded, setExpanded] = useState(false);
   const [panel, setPanel] = useState<"Intel" | "Crew">("Intel");
+  const dock = useRef<HTMLElement>(null);
   const dialog = useRef<HTMLDialogElement>(null);
   const stage = progress.highestUnlockedChapter;
   const current = chapters.find(c => c.id === stage);
@@ -22,6 +31,7 @@ export function ChapterHUD({ chapters, progress, missions }: ChapterHUDProps) {
   const solved = missions.filter(m => m.solved).length;
 
   function focus(chapter: Chapter) {
+    dock.current?.hidePopover();
     setSelectedMissionId(null);
     requestFocusChapter(chapter.id);
     setExpanded(false);
@@ -35,13 +45,14 @@ export function ChapterHUD({ chapters, progress, missions }: ChapterHUDProps) {
   }
 
   function openMissions() {
+    dock.current?.hidePopover();
     setExpanded(false);
     setSelectedMissionId(null);
     setMissionListOpen(true);
   }
 
   const actions = [
-    { icon: Map, label: "Map", run: () => current && focus(current) },
+    { icon: MapGlyph, label: "Map", run: () => current && focus(current) },
     { icon: Crosshair, label: "Missions", run: openMissions },
     { icon: BookOpen, label: "Intel", run: () => showPanel("Intel") },
     { icon: Users, label: "Crew", run: () => showPanel("Crew") },
@@ -67,9 +78,16 @@ export function ChapterHUD({ chapters, progress, missions }: ChapterHUDProps) {
         ))}
       </nav>
 
-      <section className="hud-glass chapter-dock" aria-label="Campaign progress">
+      <button className="hud-glass progress-toggle" popoverTarget="campaign-progress">
+        Progress <ChevronUp size={17} strokeWidth={3} />
+      </button>
+      <section ref={dock} id="campaign-progress" popover="auto" className="hud-glass chapter-dock" aria-label="Campaign progress">
         <div className="flex items-center justify-between gap-2">
-          <h2 className="font-display truncate text-lg font-bold uppercase tracking-wide">
+          <button popoverTarget="campaign-progress" popoverTargetAction="hide" aria-label="Collapse progress"
+            className="grid size-8 shrink-0 place-items-center">
+            <ChevronDown size={18} strokeWidth={3} />
+          </button>
+          <h2 className="mr-auto font-display truncate text-lg font-bold uppercase tracking-wide">
             <span>Ch {current?.romanNumeral}</span> · {current?.title}
           </h2>
           <button className="flex items-center gap-1.5 text-xs text-slate-200" onClick={openMissions}>

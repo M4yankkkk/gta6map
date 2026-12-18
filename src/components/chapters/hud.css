@@ -41,118 +41,243 @@
 }
 .hud-glass button:enabled { cursor: pointer }
 .hud-glass :focus-visible { outline: 2px solid #ff5797 }
-.chapter-dock h2 span, .chapter-dock svg { color: #37e1ce }
+.atlas-rail, .map-tools, .chapter-dock, .progress-toggle {
+  --hud-pink: #ff80ab;
+  background: rgba(31, 31, 47, .94);
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+}
 .atlas-rail {
-  left: 20px;
+  left: max(20px, env(safe-area-inset-left));
   top: 50%;
   transform: translateY(-50%);
-  padding: 8px;
+}
+.atlas-rail, .map-tools {
+  --cell: 42px;
+  padding: 7px 10px;
   display: grid;
   gap: 5px;
 }
-.atlas-rail button {
-  display: flex;
+.atlas-rail button, .map-tools button {
+  cursor: pointer;
   position: relative;
+  display: flex;
   align-items: center;
-  width: 46px;
-  height: 46px;
-  border-radius: 10px;
-  padding-inline: 13px;
-  color: #c2cede;
-  font-weight: 600;
-  font-size: 13px;
-  transition: background-color .15s, color .15s;
+  justify-content: center;
+  width: var(--cell);
+  height: var(--cell);
+  color: #fafaff;
+  font: 700 18px/1 var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: .035em;
 }
-.atlas-rail svg { width: 20px; height: 20px; flex: none }
-.atlas-rail button:first-child { margin-bottom: 7px }
-.atlas-rail button:last-child { margin-top: 7px }
-.atlas-rail button:first-child::after, .atlas-rail button:last-child::after {
+.atlas-rail svg, .map-tools svg {
+  width: 24px;
+  height: 24px;
+  flex: none;
+  stroke-width: 2.8;
+}
+.atlas-rail :is(.lucide-sun, .lucide-moon, .lucide-users) { fill: currentColor }
+.atlas-rail button::before, .map-tools button::before {
   content: "";
   position: absolute;
-  inset: auto 7px -6px;
-  height: 1px;
-  background: #ffffff24;
+  inset: 1px auto 1px -8px;
+  width: 5px;
+  background: var(--hud-pink);
+  opacity: 0;
+  transition: opacity .12s ease-out;
 }
-.atlas-rail button:last-child::after { top: -6px }
-.atlas-rail button[aria-current], .atlas-rail button:hover {
-  background: #2dd4bf20;
-  color: #43f1d6;
+.atlas-rail button:is(:first-child, [aria-current], :hover, :focus-visible)::before { opacity: 1 }
+.atlas-rail button:is(:hover, :focus-visible) { background: #ffffff20 }
+.map-tools button:is(:hover, :focus-visible, :active, [aria-pressed=true])::before { opacity: 1 }
+.map-tools button:is(:hover, :focus-visible, :active, [aria-pressed=true]) svg { stroke: #101015 }
+.map-tools button:focus-visible { outline: 2px solid var(--hud-pink) }
+.map-tools button:is(:hover, :focus-visible, :active, [aria-pressed=true]),
+.atlas-rail button[aria-current], .chapter-dock nav button[aria-current] {
+  color: #101015;
+  background: linear-gradient(106deg, #fff 15%, #f4f4f7 49%, #9898a2 79%, #424250);
+  box-shadow: inset 0 0 0 1px #ffffffdc;
 }
-.atlas-rail[data-expanded=true] button { width: 155px; gap: 14px }
+.atlas-rail[data-expanded=true] button {
+  width: 155px;
+  justify-content: flex-start;
+  gap: 14px;
+  padding-inline: calc((var(--cell) - 24px) / 2);
+}
 .atlas-rail[data-expanded=false] span, .chapter-dock [role=tooltip] {
   position: absolute;
   visibility: hidden;
   white-space: nowrap;
-  background: #080e1c;
+  background: #202031f2;
   padding: 7px 12px;
-  border-radius: 8px;
   color: white;
   pointer-events: none;
-  box-shadow: 0 4px 16px #0004;
 }
-.atlas-rail[data-expanded=false] span { left: calc(100% + 16px) }
+.atlas-rail[data-expanded=false] span { left: calc(100% + 15px) }
 .atlas-rail[data-expanded=false] button:first-child span { display: none }
 .atlas-rail[data-expanded=false] button:is(:hover,:focus-visible) span,
 .chapter-dock button:is(:hover,:focus-visible) span { visibility: visible }
-.chapter-dock {
+.chapter-dock, .progress-toggle {
+  inset: auto;
+  margin: 0;
   left: 50%;
   transform: translateX(-50%);
   bottom: max(24px, env(safe-area-inset-bottom));
+}
+.progress-toggle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 44px;
+  padding: 0 14px 0 17px;
+  border-left: 4px solid var(--hud-pink);
+  cursor: pointer;
+  font: 700 18px var(--font-display);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+.progress-toggle svg, .progress-toggle:hover { color: var(--hud-pink) }
+.progress-toggle:has(+ .chapter-dock:popover-open) { visibility: hidden }
+.chapter-dock {
   width: min(450px, calc(100% - 24px));
   padding: 12px 20px 14px;
 }
+.chapter-dock h2 span, .chapter-dock strong { color: var(--hud-pink) }
+.chapter-dock > div:first-child button {
+  color: white;
+  font: 600 15px var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  white-space: nowrap;
+}
+.chapter-dock > div:first-child button:hover { color: var(--hud-pink) }
 .chapter-dock nav {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin: 9px 0 11px;
-  background: linear-gradient(#394858,#394858) center / 95% 2px no-repeat;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 6px;
+  margin: 8px 0 12px;
 }
 .chapter-dock nav button {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 4px;
-  width: 12%;
-  min-width: 40px;
-  height: 34px;
-  font: 600 13px var(--font-mono);
-  border: 1px solid #2dd4bf77;
-  border-radius: 9px;
-  background: #103038;
+  gap: 5px;
+  height: 36px;
+  font: 700 19px var(--font-display);
+  background: #ffffff12;
+  color: white;
 }
-.chapter-dock nav [aria-current] { background: #462038; border-color: #ff4788; box-shadow: 0 0 12px #ff47882b }
-.chapter-dock nav [aria-disabled=true] { background: #141d2e; border-color: #344257; color: #96a7bf; cursor: help }
-.chapter-dock nav [aria-disabled=true] svg { color: inherit }
-.chapter-dock nav button:hover { border-color: white }
+.chapter-dock nav button[aria-current] {
+  border-left: 4px solid var(--hud-pink);
+  padding-right: 4px;
+}
+.chapter-dock nav [aria-disabled=true] { color: #aaaaba; cursor: help }
+.chapter-dock nav button:hover { background: #ffffff24 }
+.chapter-dock nav svg { stroke-width: 2.6 }
 .chapter-dock [role=tooltip] {
   bottom: calc(100% + 8px);
   left: 50%;
   transform: translateX(-50%);
   font: 500 12px/1.6 var(--font-sans);
 }
-.chapter-dock progress { flex: 1; min-width: 0; height: 5px; border-radius: 6px; overflow: hidden; appearance: none; background: #29364a }
-.chapter-dock progress::-webkit-progress-bar { background: #29364a }
-.chapter-dock progress::-webkit-progress-value { background: linear-gradient(90deg,#2dd4bf,#ff4788) }
-.chapter-dock progress::-moz-progress-bar { background: linear-gradient(90deg,#2dd4bf,#ff4788) }
+.chapter-dock progress { flex: 1; min-width: 0; height: 5px; border-radius: 0; overflow: hidden; appearance: none; background: #ffffff30 }
+.chapter-dock progress::-webkit-progress-bar { background: #ffffff30 }
+.chapter-dock progress::-webkit-progress-value { background: var(--hud-pink) }
+.chapter-dock progress::-moz-progress-bar { background: var(--hud-pink) }
 .atlas-panel { inset: 0 auto 0 100px; margin: auto 0; width: min(380px,90vw); max-height: 85dvh }
 .atlas-panel::backdrop { background: #03091655 }
 @media (max-width: 767px) {
   .atlas-brand { padding-top: 14px }
   .atlas-brand img { width: min(66vw,270px) }
   .atlas-brand p { font-size: 10px }
-  .atlas-rail { left: 8px; padding: 4px; gap: 1px; top: 46% }
-  .atlas-rail button { width: 42px; height: 42px; padding-inline: 11px }
-  .chapter-dock { padding: 9px 12px; bottom: max(31px, env(safe-area-inset-bottom)) }
-  .chapter-dock nav button { font-size: 11px; min-width: 38px; gap: 2px }
+  .atlas-rail { left: max(8px, env(safe-area-inset-left)) }
+  .atlas-rail, .map-tools { padding: 5px 7px; gap: 2px }
+  .atlas-rail button::before, .map-tools button::before { left: -6px; width: 4px }
+  .chapter-dock, .progress-toggle { bottom: max(31px, env(safe-area-inset-bottom)) }
+  .chapter-dock { padding: 9px 12px }
+  .chapter-dock nav button { font-size: 16px; gap: 3px }
   .atlas-panel { inset: 0; margin: auto }
 }
 @media (max-height: 570px) {
-  .atlas-rail { top: 50%; max-height: 96dvh; overflow-y: auto }
+  .atlas-rail { max-height: 96dvh; overflow-y: auto }
   .atlas-brand { padding: 6px 0 15px }
   .atlas-brand img { width: 190px }
   .atlas-brand p { display: none }
   .chapter-dock { width: min(370px, 70vw); bottom: 6px; padding: 4px 12px }
   .chapter-dock nav { margin: 3px 0 }
   .chapter-dock > div:last-child { display: none }
+}
+
+.map-tools {
+  --cell: 32px;
+  padding: 4px 6px;
+  gap: 2px;
+}
+.map-tools svg { width: 18px; height: 18px }
+.map-tools button::before { left: -5px; width: 3px }
+@media (pointer: coarse) {
+  .map-tools { --cell: 40px }
+}
+
+.reveal-position {
+  --reveal-top: clamp(112px, 8vw, 130px);
+  position: fixed;
+  inset: var(--reveal-top) 12px auto;
+  z-index: 35;
+  pointer-events: none;
+}
+.chapter-reveal {
+  pointer-events: auto;
+  margin: auto;
+  width: min(100%, 460px);
+  max-height: calc(100dvh - var(--reveal-top) - 18px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  border-radius: 6px;
+  background: #151c21;
+  color: white;
+  box-shadow: 0 14px 46px #03061270;
+}
+.chapter-reveal header {
+  position: relative;
+  isolation: isolate;
+  padding: 20px 44px 6px 20px;
+}
+.chapter-reveal .location-image {
+  position: absolute;
+  inset: 0 0 0 20%;
+  z-index: -1;
+  margin: 0;
+  mask-image: linear-gradient(to right, transparent, #000 85%);
+}
+.chapter-reveal canvas { height: 100%; opacity: .8 }
+.chapter-reveal .location-image svg { display: none }
+.chapter-reveal header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 20%, #151c21 100%);
+}
+.chapter-reveal .mission-meta { color: #ffabd0; letter-spacing: .1em }
+.chapter-reveal .mission-title { color: white; text-shadow: 0 2px 5px #080c11a6 }
+.chapter-reveal button { cursor: pointer }
+.reveal-close {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  background: #10161a99;
+  border-radius: 3px;
+}
+.reveal-close:hover { background: #35283c; color: #ff9fc6 }
+@media (max-width: 767px) {
+  .reveal-position { --reveal-top: 92px }
+}
+@media (max-height: 570px) {
+  .reveal-position { --reveal-top: 50px }
 }

@@ -1,9 +1,9 @@
 import { useEffect, useMemo, useRef } from "react";
 import { Link } from "react-router-dom";
-import { CheckCircle2, ExternalLink, MapPin, Search, X } from "lucide-react";
+import { CheckCircle2, ArrowRight, MapPin, Search, X } from "lucide-react";
 import { useUIStore } from "../../stores/uiStore";
 import type { Category, Chapter, MissionSummary } from "../../types/competition";
-import { CategoryBadge } from "../shared/CategoryBadge";
+import { CategoryBadge, DifficultyBadge, getCategoryLabel } from "../shared/CategoryBadge";
 
 interface MissionListProps {
   missions: MissionSummary[];
@@ -32,19 +32,13 @@ export function MissionList({ missions, chapters }: MissionListProps) {
   const setStatusFilter = useUIStore((s) => s.setStatusFilter);
   const setSelectedMissionId = useUIStore((s) => s.setSelectedMissionId);
 
-  const searchInputRef = useRef<HTMLInputElement | null>(null);
-
+  const dialog = useRef<HTMLDialogElement>(null);
   useEffect(() => {
-    if (!isOpen) return;
-    searchInputRef.current?.focus();
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        setMissionListOpen(false);
-      }
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [isOpen, setMissionListOpen]);
+    const element = dialog.current;
+    if (!isOpen || !element) return;
+    element.showModal();
+    return () => element.close();
+  }, [isOpen]);
 
   const filtered = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -71,147 +65,69 @@ export function MissionList({ missions, chapters }: MissionListProps) {
   };
 
   return (
-    <div
-      className="fixed inset-0 z-40 flex justify-start bg-black/25 md:pl-24"
-      role="dialog"
-      aria-modal="true"
-      aria-label="Unlocked missions directory"
-      onClick={(e) => {
-        if (e.target === e.currentTarget) setMissionListOpen(false);
-      }}
-    >
-      <div className="flex h-full w-full max-w-md flex-col border-r border-slate-400/20 bg-[#090e1a] shadow-2xl">
-        <div className="flex items-center justify-between border-b border-slate-800 px-5 py-4">
-          <div>
-            <h2 className="font-display text-xl font-bold uppercase tracking-wider text-white">
-              Mission Directory
-            </h2>
-            <p className="text-xs text-slate-400">
-              {filtered.length} of {missions.length} unlocked missions shown
-            </p>
+    <dialog ref={dialog} className="mission-directory" aria-labelledby="directory-title"
+      onCancel={() => setMissionListOpen(false)}
+      onClick={e => { if (e.target === e.currentTarget) setMissionListOpen(false); }}>
+      <div className="flex h-full flex-col">
+        <header className="px-5 pt-5 pb-3">
+          <button className="absolute top-2 right-2 grid size-10 place-items-center hover:text-pink-300"
+            onClick={() => setMissionListOpen(false)} aria-label="Close mission list"><X size={18} /></button>
+          <h2 id="directory-title" className="mission-title text-center text-3xl">Mission Directory</h2>
+          <p className="mission-meta mt-1 text-center" aria-live="polite">
+            {filtered.length} of {missions.length} unlocked missions
+          </p>
+          <div className="relative mt-5">
+            <Search className="absolute top-1/2 left-3 -translate-y-1/2 text-slate-400" size={16} />
+            <input type="search" className="mission-input w-full pr-3 pl-10" placeholder="Search missions or districts"
+              aria-label="Search unlocked missions" value={searchQuery} onChange={e => setSearchQuery(e.target.value)} />
           </div>
-          <button
-            type="button"
-            onClick={() => setMissionListOpen(false)}
-            className="flex h-10 w-10 items-center justify-center rounded-lg border border-slate-700 text-slate-300 hover:border-slate-500 hover:text-white"
-            aria-label="Close mission list"
-          >
-            <X className="h-4 w-4" />
-          </button>
-        </div>
-
-        <div className="space-y-3 border-b border-slate-800 p-4">
-          <div className="relative">
-            <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-400" />
-            <input
-              ref={searchInputRef}
-              type="search"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search unlocked missions or districts…"
-              aria-label="Search unlocked missions"
-              className="h-10 w-full rounded-lg border border-slate-700 bg-slate-900/90 pr-3 pl-9 text-sm text-slate-100 placeholder:text-slate-500 focus:border-[#2dd4bf] focus:outline-none"
-            />
+          <div className="mt-3 flex items-center justify-between gap-2">
+            <div className="flex gap-1" role="group" aria-label="Filter by status">
+              {(["all", "available", "solved"] as const).map(status => (
+                <button key={status} className="mission-tab" aria-pressed={statusFilter === status}
+                  onClick={() => setStatusFilter(status)}>{status}</button>
+              ))}
+            </div>
+            <select className="min-w-0 rounded border border-white/15 bg-[#10161a] px-1.5 py-2 text-xs"
+              aria-label="Filter by category" value={categoryFilter}
+              onChange={e => setCategoryFilter(e.target.value as typeof categoryFilter)}>
+              {CATEGORIES.map(cat => <option key={cat} value={cat}>{cat === "all" ? "All categories" : getCategoryLabel(cat)}</option>)}
+            </select>
           </div>
-
-          <div className="flex flex-wrap gap-1.5" role="group" aria-label="Filter by category">
-            {CATEGORIES.map((cat) => (
-              <button
-                key={cat}
-                type="button"
-                onClick={() => setCategoryFilter(cat)}
-                className={`rounded-md border px-2.5 py-1 text-xs font-medium capitalize transition ${
-                  categoryFilter === cat
-                    ? "border-[#2dd4bf]/70 bg-[#2dd4bf]/15 text-[#2dd4bf]"
-                    : "border-slate-700/70 bg-slate-900/60 text-slate-400 hover:text-slate-200"
-                }`}
-              >
-                {cat}
-              </button>
-            ))}
-          </div>
-
-          <div className="flex gap-1.5" role="group" aria-label="Filter by status">
-            {(["all", "available", "solved"] as const).map((st) => (
-              <button
-                key={st}
-                type="button"
-                onClick={() => setStatusFilter(st)}
-                className={`rounded-md border px-2.5 py-1 text-xs font-medium capitalize transition ${
-                  statusFilter === st
-                    ? "border-[#ff4f8b]/70 bg-[#ff4f8b]/15 text-[#ff4f8b]"
-                    : "border-slate-700/70 bg-slate-900/60 text-slate-400 hover:text-slate-200"
-                }`}
-              >
-                {st}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        <ul className="flex-1 space-y-2 overflow-y-auto p-4">
-          {filtered.length === 0 ? (
-            <li className="rounded-xl border border-slate-800 bg-slate-900/50 p-6 text-center text-sm text-slate-400">
-              No unlocked missions match the current filters.
+        </header>
+        <ul className="min-h-0 flex-1 space-y-2 overflow-y-auto overscroll-contain bg-black/25 p-3">
+          {!filtered.length && (
+            <li className="p-6 text-center text-sm text-slate-300">
+              No missions match these filters.
+              <button className="mission-action mx-auto mt-4 px-5" onClick={() => {
+                setSearchQuery(""); setStatusFilter("all"); setCategoryFilter("all");
+              }}>Clear filters</button>
             </li>
-          ) : (
-            filtered.map((m) => {
-              const ch = chapters.find((c) => c.id === m.chapterId);
-              return (
-                <li
-                  key={m.id}
-                  className="rounded-xl border border-slate-800 bg-slate-900/70 p-3.5 transition hover:border-slate-600"
-                >
-                  <div className="flex items-start justify-between gap-2">
-                    <span className="font-mono-tech text-[11px] uppercase tracking-wider text-slate-400">
-                      Ch {ch?.romanNumeral ?? m.chapterId} · {m.districtName}
-                    </span>
-                    <span className="font-mono-tech text-xs font-semibold text-[#f5b942]">
-                      {m.points} RP
-                    </span>
-                  </div>
-
-                  <div className="mt-1 flex items-center justify-between gap-2">
-                    <h3 className="font-display text-lg font-bold uppercase tracking-wide text-slate-100">
-                      {m.title}
-                    </h3>
-                    {m.solved && (
-                      <CheckCircle2
-                        className="h-4 w-4 shrink-0 text-emerald-400"
-                        aria-label="Solved"
-                      />
-                    )}
-                  </div>
-
-                  <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
-                    <CategoryBadge category={m.category} />
-
-                    <div className="flex items-center gap-2">
-                      <button
-                        type="button"
-                        onClick={() => handleSelectOnMap(m.id)}
-                        className="inline-flex h-8 items-center gap-1 rounded-md border border-slate-700 px-2.5 text-xs font-medium text-slate-200 hover:border-[#2dd4bf]/60 hover:text-[#2dd4bf]"
-                      >
-                        <MapPin className="h-3.5 w-3.5" />
-                        Locate
-                      </button>
-                      <Link
-                        to={`/missions/${m.id}`}
-                        onClick={() => setMissionListOpen(false)}
-                        className="inline-flex h-8 items-center gap-1 rounded-md bg-[#ff4f8b]/18 px-2.5 text-xs font-semibold text-[#ff4f8b] hover:bg-[#ff4f8b]/28"
-                      >
-                        <span>Open</span>
-                        <ExternalLink className="h-3 w-3" />
-                      </Link>
-                    </div>
-                  </div>
-                </li>
-              );
-            })
           )}
+          {filtered.map(m => (
+            <li key={m.id} className="mission-row">
+              <div className="flex items-center justify-between gap-2">
+                <h3 className="mission-title text-[22px]">{m.title}</h3>
+                <span className="flex shrink-0 items-center gap-2 font-mono-tech text-xs text-amber-300">
+                  {m.solved && <CheckCircle2 size={16} className="text-teal-300" aria-label="Solved" />}
+                  {m.points} RP
+                </span>
+              </div>
+              <p className="mission-meta">Ch {chapters.find(c => c.id === m.chapterId)?.romanNumeral} · {m.districtName}</p>
+              <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
+                <div className="flex gap-1.5"><CategoryBadge category={m.category} /><DifficultyBadge difficulty={m.difficulty} /></div>
+                <div className="ml-auto flex items-center gap-3 text-xs">
+                  <button className="flex h-9 items-center gap-1 text-slate-200 hover:text-pink-300"
+                    onClick={() => handleSelectOnMap(m.id)}><MapPin size={14} />Locate</button>
+                  <Link className="mission-action px-3" to={`/missions/${m.id}`} onClick={() => setMissionListOpen(false)}>
+                    Open <ArrowRight size={14} />
+                  </Link>
+                </div>
+              </div>
+            </li>
+          ))}
         </ul>
       </div>
-    </div>
+    </dialog>
   );
 }
-

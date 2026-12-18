@@ -15,45 +15,40 @@ export function MapControls({
   onZoomOut,
   onToggleFullscreen,
 }: MapControlsProps) {
-  const btnClass =
-    "flex h-11 w-11 items-center justify-center rounded-lg border border-slate-400/20 bg-[#090e1a]/88 text-slate-100 shadow-lg backdrop-blur-md transition-colors hover:border-[#2dd4bf]/60 hover:text-[#2dd4bf] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ff4f8b]";
-
   return (
     <div
-      className="pointer-events-auto flex flex-col gap-2"
+      className="map-tools pointer-events-auto"
       role="group"
       aria-label="Map controls"
     >
       <button
         type="button"
         onClick={onZoomIn}
-        className={btnClass}
         aria-label="Zoom in"
         title="Zoom in"
       >
-        <Plus className="h-4 w-4" />
+        <Plus />
       </button>
       <button
         type="button"
         onClick={onZoomOut}
-        className={btnClass}
         aria-label="Zoom out"
         title="Zoom out"
       >
-        <Minus className="h-4 w-4" />
+        <Minus />
       </button>
       {canFullscreen && (
         <button
           type="button"
           onClick={onToggleFullscreen}
-          className={btnClass}
+          aria-pressed={isFullscreen}
           aria-label={isFullscreen ? "Exit fullscreen" : "Enter fullscreen"}
           title={isFullscreen ? "Exit fullscreen" : "Enter fullscreen"}
         >
           {isFullscreen ? (
-            <Minimize2 className="h-4 w-4" />
+            <Minimize2 />
           ) : (
-            <Maximize2 className="h-4 w-4" />
+            <Maximize2 />
           )}
         </button>
       )}
