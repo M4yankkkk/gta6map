@@ -421,7 +421,7 @@ async function main() {
     sources: {
       basemap: {
         type: "raster",
-        url: "pmtiles:///maps/atlas-v1/tiles/day.pmtiles",
+        url: "pmtiles://https://map-tiles.b-cdn.net/assets/gtavi/day.pmtiles",
         tileSize: 256,
         minzoom: 8,
         maxzoom: 17,
