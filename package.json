@@ -11,6 +11,7 @@
     "test:watch": "vitest",
     "test:e2e": "playwright test",
     "atlas:generate": "node scripts/generate-atlas.mjs && python3 scripts/generate-glyphs.py && python3 scripts/generate-sprites.py && node scripts/validate-atlas.mjs",
+    "atlas:places": "node scripts/generate-territories.mjs && node scripts/validate-atlas.mjs",
     "atlas:validate": "node scripts/validate-atlas.mjs"
   },
   "dependencies": {
@@ -41,6 +42,7 @@
     "@vitejs/plugin-react": "^6.3.1",
     "geojson-vt": "^5.0.4",
     "jsdom": "^31.3.0",
+    "polylabel": "^2.1.0",
     "tailwindcss": "^4.3.5",
     "typescript": "^7.1.2",
     "vite": "^8.4.4",

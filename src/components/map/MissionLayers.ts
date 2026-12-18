@@ -1,3 +1,4 @@
+import { EXPLORATION_ZOOM } from "./DistrictLayers";
 import type { GeoJSONSource, Map as MapLibreMap } from "maplibre-gl";
 import type { FeatureCollection } from "geojson";
 import type { MissionSummary } from "../../types/competition";
@@ -101,6 +102,7 @@ export function addMissionLayers(
       id: MISSIONS_CLUSTER_LAYER_ID,
       type: "symbol",
       source: MISSIONS_SOURCE_ID,
+      minzoom: EXPLORATION_ZOOM,
       filter: ["has", "point_count"],
       layout: {
         "icon-image": "cluster-badge",
@@ -115,6 +117,7 @@ export function addMissionLayers(
       id: MISSIONS_CLUSTER_COUNT_LAYER_ID,
       type: "symbol",
       source: MISSIONS_SOURCE_ID,
+      minzoom: EXPLORATION_ZOOM,
       filter: ["has", "point_count"],
       layout: {
         "text-field": ["get", "point_count_abbreviated"],
@@ -133,6 +136,7 @@ export function addMissionLayers(
       id: MISSIONS_SYMBOL_LAYER_ID,
       type: "symbol",
       source: MISSIONS_SOURCE_ID,
+      minzoom: EXPLORATION_ZOOM,
       filter: ["!", ["has", "point_count"]],
       layout: {
         "icon-image": ["get", "iconImage"],
@@ -175,10 +179,9 @@ export function addMissionLayers(
   }
 }
 
-export function updateMissionSources(
+export function updateMissionMarkers(
   map: MapLibreMap,
-  missions: MissionSummary[],
-  selectedMissionId: string | null
+  missions: MissionSummary[]
 ): void {
   const missionSource = map.getSource(MISSIONS_SOURCE_ID) as
     | GeoJSONSource
@@ -186,6 +189,13 @@ export function updateMissionSources(
   if (missionSource) {
     missionSource.setData(missionsToGeoJSON(missions));
   }
+}
+
+export function updateMissionSelection(
+  map: MapLibreMap,
+  missions: MissionSummary[],
+  selectedMissionId: string | null
+): void {
   const selectedSource = map.getSource(MISSION_SELECTED_SOURCE_ID) as
     | GeoJSONSource
     | undefined;

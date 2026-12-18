@@ -1,0 +1,35 @@
+.map-chapter {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: max-content;
+  color: white;
+  text-align: center;
+  text-transform: uppercase;
+  text-shadow: 0 1px 2px #030917, 0 0 5px #030917, 0 0 12px #030917;
+  filter: drop-shadow(0 1px 2px #030917);
+}
+.map-chapter:enabled {
+  cursor: pointer;
+  pointer-events: auto;
+}
+.map-chapter strong {
+  display: block;
+  margin: 3px 0 5px;
+  font: 700 25px/1.05 var(--font-display);
+  letter-spacing: .04em;
+}
+.map-chapter span {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  justify-content: center;
+  font: 600 11px/1.2 var(--font-mono);
+  letter-spacing: .1em;
+}
+.map-chapter span:first-child {
+  color: #65f2dd;
+  letter-spacing: .19em;
+}
+.map-chapter:disabled span { color: #c0d0e4 }
+.map-chapter[aria-current] span:first-child,
+.map-chapter:enabled:is(:hover, :focus-visible) strong { color: #ff93bd }

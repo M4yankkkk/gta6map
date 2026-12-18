@@ -89,3 +89,25 @@ test("mission card follows its point and closes with Escape", async ({ page }) =
   await page.mouse.move(100, 150);
   await expect(hover).toBeHidden();
 });
+
+test("chapter overview opens geographic detail and keeps future chapters locked", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.addInitScript(() => {
+    localStorage.setItem("vice-city-ctf.demo-progress.v1", JSON.stringify({
+      highestUnlockedChapter: 4, totalRP: 1600, solvedMissionIds: ["ch4-01"],
+    }));
+    localStorage.setItem("vice-city-ctf.demo-ack-chapter.v1", "4");
+  });
+  await page.goto("/");
+  const current = page.locator(".map-chapter", { hasText: "Off the Grid" });
+  const locked = page.locator(".map-chapter", { hasText: "Vice & Power" });
+  await expect(locked).toBeDisabled();
+  await expect(locked).toContainText("2,300 RP");
+  await page.getByRole("button", { name: "Zoom out" }).click();
+  await expect(current).toBeInViewport();
+  await expect(current).toContainText("1/5 solved");
+  await page.screenshot({ path: "test-results/chapter-overview.png" });
+  await current.click();
+  await expect(current).toBeHidden();
+  await expect(locked).toBeVisible();
+});

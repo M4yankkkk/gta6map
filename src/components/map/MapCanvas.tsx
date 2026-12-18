@@ -1,3 +1,4 @@
+import { ChapterLabels } from "./ChapterLabels";
 import { MissionPreview } from "../missions/MissionPreview";
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
@@ -29,7 +30,8 @@ import {
   MISSIONS_CLUSTER_LAYER_ID,
   MISSIONS_SOURCE_ID,
   MISSIONS_SYMBOL_LAYER_ID,
-  updateMissionSources,
+  updateMissionMarkers,
+  updateMissionSelection,
 } from "./MissionLayers";
 import { addTerritoryFogLayers } from "./TerritoryFog";
 import { MapControls } from "./MapControls";
@@ -377,11 +379,17 @@ export function MapCanvas({
     addTerritoryFogLayers(map, assets, highestUnlockedChapter);
   }, [highestUnlockedChapter]);
 
-  // Update mission markers & selected halo imperatively
+  // Keep the marker hit targets stable when only the selection changes.
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !isReadyRef.current) return;
-    updateMissionSources(map, missions, selectedMissionId);
+    updateMissionMarkers(map, missions);
+  }, [missions]);
+
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !isReadyRef.current) return;
+    updateMissionSelection(map, missions, selectedMissionId);
   }, [missions, selectedMissionId]);
 
   const selectedMission = missions.find(m => m.id === selectedMissionId);
@@ -442,6 +450,16 @@ export function MapCanvas({
         className="h-full w-full"
         aria-label="Vice City CTF Interactive Campaign Map"
       />
+
+      {!isLoading && mapRef.current && assetsRef.current && (
+        <ChapterLabels
+          map={mapRef.current}
+          territories={assetsRef.current.territories}
+          chapters={chapters}
+          missions={missions}
+          stage={highestUnlockedChapter}
+        />
+      )}
 
       {!isLoading && mapRef.current && selectedMission && (
         <MissionPreview

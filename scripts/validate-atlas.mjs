@@ -96,7 +96,7 @@ async function main() {
     const terr = territories.features.find(
       (f) => f.properties.id === d.properties.territoryId
     );
-    if (!terr || !turf.booleanPointInPolygon(d, terr)) {
+    if (!terr || terr.properties.chapterId !== d.properties.chapterId || !turf.booleanPointInPolygon(d, terr)) {
       throw new Error(`District ${d.properties.id} outside territory`);
     }
   }

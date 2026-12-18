@@ -4,204 +4,1697 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "d-lento-harbor",
-        "name": "Key Lento Harbor",
-        "subtitle": "Southern Key",
-        "chapterId": 1,
-        "territoryId": "key-lento"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -0.955,
-          0.275
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "id": "d-lento-airfield",
-        "name": "Key Lento Airfield",
-        "subtitle": "Western Strip",
-        "chapterId": 1,
-        "territoryId": "key-lento"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -0.995,
-          0.255
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "id": "d-overseas-span",
-        "name": "Leonida Keys Span",
-        "subtitle": "Overseas Causeway",
+        "id": "1df6340d",
+        "name": "Leonida Keys",
         "chapterId": 2,
-        "territoryId": "leonida-keys"
+        "territoryId": "leonida-keys",
+        "local": false,
+        "minZoom": 8
       },
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -0.74,
-          0.245
+          -0.6416614723205498,
+          0.31498061787084275
         ]
       }
     },
     {
       "type": "Feature",
       "properties": {
-        "id": "d-eastern-keys",
-        "name": "Bahia Cay",
-        "subtitle": "Eastern Keys",
-        "chapterId": 2,
-        "territoryId": "leonida-keys"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -0.61,
-          0.32
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "id": "d-gellhorn-port",
+        "id": "9d36ae72",
         "name": "Port Gellhorn",
-        "subtitle": "Western Bayfront",
         "chapterId": 3,
-        "territoryId": "port-gellhorn"
+        "territoryId": "port-gellhorn",
+        "local": false,
+        "minZoom": 8
       },
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -0.91,
-          0.655
+          -0.8700148200988735,
+          0.871532913617652
         ]
       }
     },
     {
       "type": "Feature",
       "properties": {
-        "id": "d-gellhorn-north",
-        "name": "Gellhorn Cove",
-        "subtitle": "Northwest Harbour",
-        "chapterId": 3,
-        "territoryId": "port-gellhorn"
+        "id": "2c0dfe83",
+        "name": "Vice City",
+        "chapterId": 6,
+        "territoryId": "vice-city",
+        "local": false,
+        "minZoom": 8
       },
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -0.95,
-          0.89
+          -0.5365516662597543,
+          0.6221371273017214
         ]
       }
     },
     {
       "type": "Feature",
       "properties": {
-        "id": "d-grassrivers-south",
-        "name": "Grassrivers Delta",
-        "subtitle": "Southern Wetlands",
-        "chapterId": 4,
-        "territoryId": "grassrivers"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -0.71,
-          0.45
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "id": "d-grassrivers-central",
-        "name": "Sawgrass Basin",
-        "subtitle": "Central Marsh",
-        "chapterId": 4,
-        "territoryId": "grassrivers"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -0.76,
-          0.66
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "id": "d-lake-leonida",
-        "name": "Ambrosia & Lake Leonida",
-        "subtitle": "Inland Basin",
+        "id": "36f4173e",
+        "name": "Ambrosia",
         "chapterId": 5,
-        "territoryId": "ambrosia"
+        "territoryId": "ambrosia",
+        "local": false,
+        "minZoom": 9
       },
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -0.6,
-          0.92
+          -0.661267318725578,
+          0.8677143456201636
         ]
       }
     },
     {
       "type": "Feature",
       "properties": {
-        "id": "d-mount-kalaga",
-        "name": "North Highlands",
-        "subtitle": "Kalaga Ridge",
+        "id": "f8664824",
+        "name": "Grassrivers",
+        "chapterId": 4,
+        "territoryId": "grassrivers",
+        "local": false,
+        "minZoom": 9
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.7040809822082679,
+          0.3910473027824506
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "ca5fa335",
+        "name": "Kelly County",
         "chapterId": 5,
-        "territoryId": "ambrosia"
+        "territoryId": "ambrosia",
+        "local": false,
+        "minZoom": 9,
+        "maxZoom": 11
       },
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -0.72,
-          1.12
+          -0.8279626464843659,
+          0.8269835563583232
         ]
       }
     },
     {
       "type": "Feature",
       "properties": {
-        "id": "d-vice-beach",
+        "id": "7afd4b35",
+        "name": "Leonard County",
+        "chapterId": 5,
+        "territoryId": "ambrosia",
+        "local": false,
+        "minZoom": 9,
+        "maxZoom": 11
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.5531982994079669,
+          0.878324476276217
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "4fb5b74a",
+        "name": "Lummox County",
+        "chapterId": 5,
+        "territoryId": "ambrosia",
+        "local": false,
+        "minZoom": 9,
+        "maxZoom": 11
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.7232972145080794,
+          1.0703816303363045
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "34c7479f",
+        "name": "Mariana County",
+        "chapterId": 4,
+        "territoryId": "grassrivers",
+        "local": false,
+        "minZoom": 9,
+        "maxZoom": 11
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.7991383552551383,
+          0.4229140025610881
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "a190ad96",
+        "name": "Mount Kalaga National Park",
+        "chapterId": 5,
+        "territoryId": "ambrosia",
+        "local": false,
+        "minZoom": 9
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.7024483680725098,
+          1.0229999554751812
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "a9537b8b",
         "name": "Vice Beach",
-        "subtitle": "Oceanfront Strip",
         "chapterId": 6,
-        "territoryId": "vice-city"
+        "territoryId": "vice-city",
+        "local": false,
+        "minZoom": 9
       },
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -0.39,
-          0.66
+          -0.42059291839598245,
+          0.6953728095982621
         ]
       }
     },
     {
       "type": "Feature",
       "properties": {
-        "id": "d-vice-downtown",
-        "name": "Downtown Vice City",
-        "subtitle": "Metro & Airport",
+        "id": "3dfee6ff",
+        "name": "Vice-Dale County",
         "chapterId": 6,
-        "territoryId": "vice-city"
+        "territoryId": "vice-city",
+        "local": false,
+        "minZoom": 9,
+        "maxZoom": 11
       },
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -0.54,
-          0.62
+          -0.5373067474365314,
+          0.6189957367081849
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "eb967610",
+        "name": "Abismo Key",
+        "chapterId": 2,
+        "territoryId": "leonida-keys",
+        "local": true,
+        "minZoom": 10
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.7438932609558151,
+          0.21777316110913197
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "15dd2170",
+        "name": "Belpoint",
+        "chapterId": 3,
+        "territoryId": "port-gellhorn",
+        "local": true,
+        "minZoom": 10
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.978453941345208,
+          0.6548662841985593
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "cdca5611",
+        "name": "Belville",
+        "chapterId": 5,
+        "territoryId": "ambrosia",
+        "local": false,
+        "minZoom": 10
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.5641491508483796,
+          0.8376614838385518
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "ceab92e1",
+        "name": "Bobcat Key",
+        "chapterId": 3,
+        "territoryId": "port-gellhorn",
+        "local": true,
+        "minZoom": 10
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.8632700157165516,
+          0.5361132019203293
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "95228f71",
+        "name": "Bonanza",
+        "chapterId": 5,
+        "territoryId": "ambrosia",
+        "local": false,
+        "minZoom": 10
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.7331179046630893,
+          1.126790286662536
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "e4a8b377",
+        "name": "Buckskin Swamp",
+        "chapterId": 4,
+        "territoryId": "grassrivers",
+        "local": true,
+        "minZoom": 10
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.7174552917480526,
+          0.7133426811282036
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "60e39d50",
+        "name": "Capri",
+        "chapterId": 3,
+        "territoryId": "port-gellhorn",
+        "local": false,
+        "minZoom": 10
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.8958295440673965,
+          0.6575283486763652
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "8c5600d7",
+        "name": "Corsair Key",
+        "chapterId": 2,
+        "territoryId": "leonida-keys",
+        "local": true,
+        "minZoom": 10
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.5463711547851631,
+          0.42073876854575126
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "d2b5acb9",
+        "name": "Crude Islands",
+        "chapterId": 3,
+        "territoryId": "port-gellhorn",
+        "local": true,
+        "minZoom": 10
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.9838688850402946,
+          0.7722543725161394
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "4cec5455",
+        "name": "Draper Island",
+        "chapterId": 3,
+        "territoryId": "port-gellhorn",
+        "local": true,
+        "minZoom": 10
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.9427617073059196,
+          0.9165111857938092
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "c5d26d93",
+        "name": "East Lummox County",
+        "chapterId": 5,
+        "territoryId": "ambrosia",
+        "local": true,
+        "minZoom": 10
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.5922422790527548,
+          1.070817574118365
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "e791b84c",
+        "name": "Emerald Springs",
+        "chapterId": 5,
+        "territoryId": "ambrosia",
+        "local": false,
+        "minZoom": 10
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.7232795333862327,
+          0.7939734014331978
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "f5bd818d",
+        "name": "Featherstone Islands",
+        "chapterId": 5,
+        "territoryId": "ambrosia",
+        "local": true,
+        "minZoom": 10
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.8029742431640727,
+          1.1202195515204827
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "40200ed8",
+        "name": "Frampton Islands",
+        "chapterId": 5,
+        "territoryId": "ambrosia",
+        "local": true,
+        "minZoom": 10
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.5863047981262071,
+          1.1207324920563912
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "611c48fe",
+        "name": "Frogswater",
+        "chapterId": 5,
+        "territoryId": "ambrosia",
+        "local": false,
+        "minZoom": 10
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.7370947265625034,
+          0.8860926059383845
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "d49d99bd",
+        "name": "Gellhorn",
+        "chapterId": 3,
+        "territoryId": "port-gellhorn",
+        "local": false,
+        "minZoom": 10
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.8551235961914188,
+          0.7787202642907158
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "315dea54",
+        "name": "Grayson",
+        "chapterId": 5,
+        "territoryId": "ambrosia",
+        "local": false,
+        "minZoom": 10
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.8146277046203636,
+          1.0394113862215315
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "3449f4d2",
+        "name": "Hamlet",
+        "chapterId": 4,
+        "territoryId": "grassrivers",
+        "local": false,
+        "minZoom": 10
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.6550233078002918,
+          0.4558950192018727
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "9a956a53",
+        "name": "Hyde Island",
+        "chapterId": 5,
+        "territoryId": "ambrosia",
+        "local": true,
+        "minZoom": 10
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.6315776824951058,
+          1.1608752705946186
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "1648c4d5",
+        "name": "Key Lento",
+        "chapterId": 2,
+        "territoryId": "leonida-keys",
+        "local": true,
+        "minZoom": 10
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.6473332214355594,
+          0.2825345414526025
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "da77561d",
+        "name": "Lake Leonida",
+        "chapterId": 5,
+        "territoryId": "ambrosia",
+        "local": false,
+        "minZoom": 10
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.6116877937317042,
+          0.9183700401795899
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "13583183",
+        "name": "Little Hardin Island",
+        "chapterId": 5,
+        "territoryId": "ambrosia",
+        "local": true,
+        "minZoom": 10
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.47228233337401093,
+          0.9832647216671178
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "6fb6913c",
+        "name": "Manifest Canyon",
+        "chapterId": 5,
+        "territoryId": "ambrosia",
+        "local": false,
+        "minZoom": 10
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.8111416053772018,
+          0.9448865003787649
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "5d8b29ec",
+        "name": "Maroon Key",
+        "chapterId": 2,
+        "territoryId": "leonida-keys",
+        "local": true,
+        "minZoom": 10
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.7572751808166629,
+          0.25713540545570845
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "a060f298",
+        "name": "Mile Zero Air Station",
+        "chapterId": 1,
+        "territoryId": "goose-key",
+        "local": true,
+        "minZoom": 10
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.8959626960754576,
+          0.2636855926190419
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "3a23e5f9",
+        "name": "Millport",
+        "chapterId": 5,
+        "territoryId": "ambrosia",
+        "local": false,
+        "minZoom": 10
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.5665615081786939,
+          1.0230085371759394
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "b656ba05",
+        "name": "Moreau",
+        "chapterId": 5,
+        "territoryId": "ambrosia",
+        "local": false,
+        "minZoom": 10
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.7015007972717342,
+          1.0917676314528266
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "2508e837",
+        "name": "North Kelly County",
+        "chapterId": 5,
+        "territoryId": "ambrosia",
+        "local": true,
+        "minZoom": 10
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.7077533340454067,
+          0.9500477094474675
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "d2c59fee",
+        "name": "North Leonard County",
+        "chapterId": 5,
+        "territoryId": "ambrosia",
+        "local": true,
+        "minZoom": 10
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.6185897827148494,
+          0.9640765518882463
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "04dd6ba1",
+        "name": "North Mariana County",
+        "chapterId": 4,
+        "territoryId": "grassrivers",
+        "local": true,
+        "minZoom": 10
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.7579198265075604,
+          0.5777653240222664
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "5c0a908d",
+        "name": "Permit Keys",
+        "chapterId": 2,
+        "territoryId": "leonida-keys",
+        "local": true,
+        "minZoom": 10
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.8303734588622831,
+          0.2851421602117683
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "c31cbf37",
+        "name": "Riquezas Keys",
+        "chapterId": 1,
+        "territoryId": "goose-key",
+        "local": true,
+        "minZoom": 10
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.9591269302368062,
+          0.3028566371648862
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "c2fb951b",
+        "name": "Saint Attaway Islands",
+        "chapterId": 5,
+        "territoryId": "ambrosia",
+        "local": true,
+        "minZoom": 10
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.6805036926269565,
+          1.1389577839269764
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "9a6b339b",
+        "name": "Sandbars",
+        "chapterId": 3,
+        "territoryId": "port-gellhorn",
+        "local": true,
+        "minZoom": 10
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.013764514923082,
+          0.812352981216957
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "2fa4c8df",
+        "name": "Shoeless Keys",
+        "chapterId": 2,
+        "territoryId": "leonida-keys",
+        "local": true,
+        "minZoom": 10
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.6609217071533351,
+          0.34605864881616005
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "ee888a3e",
+        "name": "South Kelly County",
+        "chapterId": 4,
+        "territoryId": "grassrivers",
+        "local": true,
+        "minZoom": 10
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.8226961898803609,
+          0.6860607993857681
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "911f639d",
+        "name": "South Leonard County",
+        "chapterId": 6,
+        "territoryId": "vice-city",
+        "local": true,
+        "minZoom": 10
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.6105628395080487,
+          0.7650005582734837
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "98d3a2e8",
+        "name": "South Vice-Dale County",
+        "chapterId": 6,
+        "territoryId": "vice-city",
+        "local": true,
+        "minZoom": 10
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.6102354240417469,
+          0.4781739801275596
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "88b770a7",
+        "name": "South West Lummox County",
+        "chapterId": 5,
+        "territoryId": "ambrosia",
+        "local": true,
+        "minZoom": 10
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.8079998588561921,
+          1.0153911817176777
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "77e6ffe0",
+        "name": "Southwind",
+        "chapterId": 1,
+        "territoryId": "goose-key",
+        "local": false,
+        "minZoom": 10
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.8632810592651481,
+          0.2760173230396325
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "56479f41",
+        "name": "VCIA",
+        "chapterId": 6,
+        "territoryId": "vice-city",
+        "local": true,
+        "minZoom": 10
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.6450496673583928,
+          0.6005416389382386
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "99240d99",
+        "name": "Waning Sands",
+        "chapterId": 5,
+        "territoryId": "ambrosia",
+        "local": false,
+        "minZoom": 10
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.5185920524597236,
+          0.9085572348395202
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "da21c37f",
+        "name": "Watson Bay",
+        "chapterId": 4,
+        "territoryId": "grassrivers",
+        "local": false,
+        "minZoom": 10
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.7688665580749614,
+          0.45554272397980655
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "bb7b97e7",
+        "name": "West Vice-Dale County",
+        "chapterId": 4,
+        "territoryId": "grassrivers",
+        "local": true,
+        "minZoom": 10
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.7311949539184752,
+          0.6464241215095149
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "9ff78274",
+        "name": "Wild Hog Point",
+        "chapterId": 3,
+        "territoryId": "port-gellhorn",
+        "local": true,
+        "minZoom": 10
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.9343566513061603,
+          0.8274877877039057
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "06c7bd9e",
+        "name": "Zephyr Islands",
+        "chapterId": 5,
+        "territoryId": "ambrosia",
+        "local": true,
+        "minZoom": 10
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.8983268165588356,
+          0.9981078928403593
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "63d03824",
+        "name": "Big Pine",
+        "chapterId": 4,
+        "territoryId": "grassrivers",
+        "local": false,
+        "minZoom": 11
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.7956364059448049,
+          0.5399880005437194
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "78ca6a16",
+        "name": "Bluegrass",
+        "chapterId": 6,
+        "territoryId": "vice-city",
+        "local": false,
+        "minZoom": 11
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.6386358261108569,
+          0.5274907935053283
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "e9956664",
+        "name": "Lake Tallaloko",
+        "chapterId": 5,
+        "territoryId": "ambrosia",
+        "local": false,
+        "minZoom": 11
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.5999830055236828,
+          1.0523069006388497
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "ec508094",
+        "name": "Leonida Bay",
+        "chapterId": 2,
+        "territoryId": "leonida-keys",
+        "local": false,
+        "minZoom": 11
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.8203655433654831,
+          0.3501040606110865
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "45f3c01a",
+        "name": "Pelican Valley",
+        "chapterId": 4,
+        "territoryId": "grassrivers",
+        "local": false,
+        "minZoom": 11
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.7116214942932118,
+          0.4121055165036763
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "441f82e4",
+        "name": "Rusty Town",
+        "chapterId": 3,
+        "territoryId": "port-gellhorn",
+        "local": false,
+        "minZoom": 11
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.8913543319702057,
+          0.6802743912826357
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "b12a0a24",
+        "name": "Balsero",
+        "chapterId": 6,
+        "territoryId": "vice-city",
+        "local": true,
+        "minZoom": 12
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.6282580947876113,
+          0.6985413869580045
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "ece4ee09",
+        "name": "Bayside",
+        "chapterId": 6,
+        "territoryId": "vice-city",
+        "local": true,
+        "minZoom": 12
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.5035321998596203,
+          0.7245864171107453
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "3997008b",
+        "name": "Catalan Key",
+        "chapterId": 6,
+        "territoryId": "vice-city",
+        "local": true,
+        "minZoom": 12
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.5115060424804767,
+          0.523344601727523
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "9f251dd8",
+        "name": "Crosstown",
+        "chapterId": 6,
+        "territoryId": "vice-city",
+        "local": true,
+        "minZoom": 12
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.5395557975768952,
+          0.7037637360700798
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "1f384860",
+        "name": "Dalton Island",
+        "chapterId": 6,
+        "territoryId": "vice-city",
+        "local": true,
+        "minZoom": 12
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.39224281311035725,
+          0.5663662607443236
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "7cf3687b",
+        "name": "Decor District",
+        "chapterId": 6,
+        "territoryId": "vice-city",
+        "local": true,
+        "minZoom": 12
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.5065991592407215,
+          0.770357285666414
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "66a2e17c",
+        "name": "Downtown",
+        "chapterId": 6,
+        "territoryId": "vice-city",
+        "local": true,
+        "minZoom": 12
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.5274915504455748,
+          0.6418316116000873
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "e313341f",
+        "name": "Gloriana Key",
+        "chapterId": 6,
+        "territoryId": "vice-city",
+        "local": true,
+        "minZoom": 12
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.45476594924926417,
+          0.5502875030518765
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "3d0a6178",
+        "name": "Kalaga Reservoir",
+        "chapterId": 5,
+        "territoryId": "ambrosia",
+        "local": true,
+        "minZoom": 12
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.664131431579591,
+          1.029049648332545
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "5d863fbe",
+        "name": "La Perle",
+        "chapterId": 6,
+        "territoryId": "vice-city",
+        "local": true,
+        "minZoom": 12
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.5476899147033691,
+          0.7388830416102506
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "929d2ead",
+        "name": "Leaf Links",
+        "chapterId": 6,
+        "territoryId": "vice-city",
+        "local": true,
+        "minZoom": 12
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.465590343475327,
+          0.7878666720668169
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "9fed6cde",
+        "name": "Little Cuba",
+        "chapterId": 6,
+        "territoryId": "vice-city",
+        "local": true,
+        "minZoom": 12
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.566560764312726,
+          0.6498784140244644
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "18d248e0",
+        "name": "Manifest Reservoir",
+        "chapterId": 5,
+        "territoryId": "ambrosia",
+        "local": true,
+        "minZoom": 12
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.7603133010864269,
+          0.9771789577276216
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "affb0292",
+        "name": "Ocean Beach",
+        "chapterId": 6,
+        "territoryId": "vice-city",
+        "local": true,
+        "minZoom": 12
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.39618295669555437,
+          0.6624215176933449
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "c2fcf989",
+        "name": "Peacock Bay",
+        "chapterId": 6,
+        "territoryId": "vice-city",
+        "local": true,
+        "minZoom": 12
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.561281032562249,
+          0.5217414083633233
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "6a0fc78f",
+        "name": "Port Vice City",
+        "chapterId": 6,
+        "territoryId": "vice-city",
+        "local": true,
+        "minZoom": 12
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.4566612625122275,
+          0.6144671141855168
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "f6637ad6",
+        "name": "Rialto Islands",
+        "chapterId": 6,
+        "territoryId": "vice-city",
+        "local": true,
+        "minZoom": 12
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.4678738403320324,
+          0.7141881622409616
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "268e4438",
+        "name": "Rockridge",
+        "chapterId": 6,
+        "territoryId": "vice-city",
+        "local": true,
+        "minZoom": 12
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.5760764122009334,
+          0.696255598957815
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "97b6d840",
+        "name": "Salton",
+        "chapterId": 6,
+        "territoryId": "vice-city",
+        "local": true,
+        "minZoom": 12
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.5955004692077637,
+          0.6455340566221889
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "317ca4dc",
+        "name": "Southside",
+        "chapterId": 6,
+        "territoryId": "vice-city",
+        "local": true,
+        "minZoom": 12
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.6028278350830192,
+          0.5216954622396123
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "11bc6333",
+        "name": "Starfish Island",
+        "chapterId": 6,
+        "territoryId": "vice-city",
+        "local": true,
+        "minZoom": 12
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.4538365173339969,
+          0.673794455065187
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "817ef811",
+        "name": "Stockyard",
+        "chapterId": 6,
+        "territoryId": "vice-city",
+        "local": true,
+        "minZoom": 12
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.5180533790588413,
+          0.751640007535154
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "dd9856dc",
+        "name": "Tequesta",
+        "chapterId": 6,
+        "territoryId": "vice-city",
+        "local": true,
+        "minZoom": 12
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.5456688880920524,
+          0.5792538383844431
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "a61a9b22",
+        "name": "Tequesta Retreat",
+        "chapterId": 6,
+        "territoryId": "vice-city",
+        "local": true,
+        "minZoom": 12
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.5064224624633766,
+          0.5837305937490813
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "8cdbac58",
+        "name": "Washington Beach",
+        "chapterId": 6,
+        "territoryId": "vice-city",
+        "local": true,
+        "minZoom": 12
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.41433380126954944,
+          0.7698033272213007
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "234881b8",
+        "name": "Waxman Island",
+        "chapterId": 6,
+        "territoryId": "vice-city",
+        "local": true,
+        "minZoom": 12
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.46957443237303664,
+          0.6609992263818129
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "35e6286e",
+        "name": "Abajo Village",
+        "chapterId": 6,
+        "territoryId": "vice-city",
+        "local": true,
+        "minZoom": 13
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.5450864410400413,
+          0.6303638506691271
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "22d4a0e0",
+        "name": "Artist Village",
+        "chapterId": 2,
+        "territoryId": "leonida-keys",
+        "local": true,
+        "minZoom": 13
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.6653832435607967,
+          0.27936330730038894
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "ee727905",
+        "name": "Elwood Lewis Village",
+        "chapterId": 6,
+        "territoryId": "vice-city",
+        "local": true,
+        "minZoom": 13
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.552857322692887,
+          0.5851150851692842
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "7556bed5",
+        "name": "Peacock Estates",
+        "chapterId": 6,
+        "territoryId": "vice-city",
+        "local": true,
+        "minZoom": 13
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.5626302337646507,
+          0.4956833803890552
         ]
       }
     }

@@ -3,10 +3,10 @@
     "id": 1,
     "romanNumeral": "I",
     "title": "Small Beginnings",
-    "regionName": "Key Lento",
-    "introduction": "Establish your crew on the isolated southern island of Key Lento. Decode local harbor signals and clear your first operations to open the bridge east.",
+    "regionName": "Goose Key",
+    "introduction": "Establish your crew on the isolated southern island of Goose Key. Decode local harbor signals and clear your first operations to open the bridge east.",
     "minRP": 0,
-    "territoryIds": ["key-lento"],
+    "territoryIds": ["goose-key"],
     "focusBounds": [[-1.08, 0.19], [-0.85, 0.35]],
     "accentColor": "#2dd4bf"
   },

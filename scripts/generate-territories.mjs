@@ -1,5 +1,6 @@
 import { promises as fs } from "node:fs";
 import path from "node:path";
+import polylabel from "polylabel";
 import * as turf from "@turf/turf";
 
 const OUT_BASE = path.resolve("public/maps/atlas-v1");
@@ -54,8 +55,8 @@ function buildRing(...segments) {
 }
 
 // --- Shared interior boundaries (matching real waterways, channels, and roads) ---
-// 1. Key Lento <-> Leonida Keys (bridge channel east of Key Lento)
-const B_LENTO_KEYS = smoothPolyline([
+// 1. Goose Key <-> Leonida Keys (bridge channel east of Goose Key)
+const B_GOOSE_KEYS = smoothPolyline([
   [-0.865, 0.195],
   [-0.85, 0.235],
   [-0.84, 0.265],
@@ -63,8 +64,8 @@ const B_LENTO_KEYS = smoothPolyline([
   [-0.875, 0.345],
 ], 1);
 
-// 2. Key Lento <-> Port Gellhorn (channel north of Key Lento)
-const B_LENTO_GELLHORN = smoothPolyline([
+// 2. Goose Key <-> Port Gellhorn (channel north of Goose Key)
+const B_GOOSE_GELLHORN = smoothPolyline([
   [-1.06, 0.31],
   [-0.995, 0.345],
   [-0.93, 0.352],
@@ -134,7 +135,7 @@ const B_AMBROSIA_VICE = smoothPolyline([
 ], 1);
 
 // --- Outer coastline shelf arcs (hugging the dark-teal coastal shelf of day.pmtiles) ---
-const ARC_LENTO_OUTER = smoothPolyline([
+const ARC_GOOSE_OUTER = smoothPolyline([
   [-0.865, 0.195],
   [-0.94, 0.185],
   [-1.02, 0.195],
@@ -183,13 +184,13 @@ const ARC_VICE_OUTER = smoothPolyline([
 
 const TERRITORIES = [
   {
-    id: "key-lento",
-    name: "Key Lento",
+    id: "goose-key",
+    name: "Goose Key",
     chapterId: 1,
     ring: buildRing(
-      ARC_LENTO_OUTER,
-      B_LENTO_GELLHORN,
-      [...B_LENTO_KEYS].reverse()
+      ARC_GOOSE_OUTER,
+      B_GOOSE_GELLHORN,
+      [...B_GOOSE_KEYS].reverse()
     ),
   },
   {
@@ -197,7 +198,7 @@ const TERRITORIES = [
     name: "Leonida Keys",
     chapterId: 2,
     ring: buildRing(
-      B_LENTO_KEYS,
+      B_GOOSE_KEYS,
       B_KEYS_GRASS,
       B_KEYS_VICE,
       ARC_KEYS_OUTER
@@ -211,7 +212,7 @@ const TERRITORIES = [
       ARC_GELLHORN_OUTER,
       [...B_GELLHORN_AMBROSIA].reverse(),
       [...B_GELLHORN_GRASS].reverse(),
-      [...B_LENTO_GELLHORN].reverse()
+      [...B_GOOSE_GELLHORN].reverse()
     ),
   },
   {
@@ -250,27 +251,48 @@ const TERRITORIES = [
 ];
 
 const WORLD_RING = buildRing(
-  ARC_LENTO_OUTER,
+  ARC_GOOSE_OUTER,
   ARC_GELLHORN_OUTER,
   ARC_AMBROSIA_OUTER,
   ARC_VICE_OUTER,
   ARC_KEYS_OUTER
 );
 
-const DISTRICTS = [
-  { id: "d-lento-harbor", name: "Key Lento Harbor", subtitle: "Southern Key", chapterId: 1, territoryId: "key-lento", coordinates: [-0.955, 0.275] },
-  { id: "d-lento-airfield", name: "Key Lento Airfield", subtitle: "Western Strip", chapterId: 1, territoryId: "key-lento", coordinates: [-0.995, 0.255] },
-  { id: "d-overseas-span", name: "Leonida Keys Span", subtitle: "Overseas Causeway", chapterId: 2, territoryId: "leonida-keys", coordinates: [-0.74, 0.245] },
-  { id: "d-eastern-keys", name: "Bahia Cay", subtitle: "Eastern Keys", chapterId: 2, territoryId: "leonida-keys", coordinates: [-0.61, 0.32] },
-  { id: "d-gellhorn-port", name: "Port Gellhorn", subtitle: "Western Bayfront", chapterId: 3, territoryId: "port-gellhorn", coordinates: [-0.91, 0.655] },
-  { id: "d-gellhorn-north", name: "Gellhorn Cove", subtitle: "Northwest Harbour", chapterId: 3, territoryId: "port-gellhorn", coordinates: [-0.95, 0.89] },
-  { id: "d-grassrivers-south", name: "Grassrivers Delta", subtitle: "Southern Wetlands", chapterId: 4, territoryId: "grassrivers", coordinates: [-0.71, 0.45] },
-  { id: "d-grassrivers-central", name: "Sawgrass Basin", subtitle: "Central Marsh", chapterId: 4, territoryId: "grassrivers", coordinates: [-0.76, 0.66] },
-  { id: "d-lake-leonida", name: "Ambrosia & Lake Leonida", subtitle: "Inland Basin", chapterId: 5, territoryId: "ambrosia", coordinates: [-0.60, 0.92] },
-  { id: "d-mount-kalaga", name: "North Highlands", subtitle: "Kalaga Ridge", chapterId: 5, territoryId: "ambrosia", coordinates: [-0.72, 1.12] },
-  { id: "d-vice-beach", name: "Vice Beach", subtitle: "Oceanfront Strip", chapterId: 6, territoryId: "vice-city", coordinates: [-0.39, 0.66] },
-  { id: "d-vice-downtown", name: "Downtown Vice City", subtitle: "Metro & Airport", chapterId: 6, territoryId: "vice-city", coordinates: [-0.54, 0.62] },
-];
+// GTAVIMap's native grid covers tile (127, 127) at z8. Convert game
+// units to normalized Web Mercator before inverting the latitude axis.
+function projectDistrict(x, y) {
+  const tileSize = 24576;
+  const u = (127 + (x + 15872) / tileSize) / 256;
+  const v = (127 + (13312 - y) / tileSize) / 256;
+  return [360 * u - 180, Math.atan(Math.sinh(Math.PI * (1 - 2 * v))) * 180 / Math.PI];
+}
+
+async function importDistricts(territories) {
+  const source = new URL("./data/gtavimap-regions.json", import.meta.url);
+  const groups = JSON.parse(await fs.readFile(source, "utf8"));
+  const { markers } = groups.find(group => group.key === "districts");
+  const points = [];
+  for (const marker of markers) {
+    if (marker.title === "Leonida" || marker.title === "Gulf of Leonida") continue;
+    const point = turf.point(projectDistrict(marker.x, marker.y));
+    const owners = territories.filter(region => turf.booleanPointInPolygon(point, region));
+    if (owners.length !== 1) {
+      throw new Error(`Expected one campaign territory for ${marker.title}, found ${owners.length}`);
+    }
+    const { id, chapterId } = owners[0].properties;
+    point.properties = {
+      id: marker.key,
+      name: marker.title,
+      chapterId,
+      territoryId: id,
+      local: !marker.importance,
+      minZoom: marker.minZoom,
+      maxZoom: marker.maxZoom,
+    };
+    points.push(point);
+  }
+  return turf.featureCollection(points);
+}
 
 async function main() {
   await fs.mkdir(path.join(OUT_BASE, "geojson"), { recursive: true });
@@ -325,47 +347,23 @@ async function main() {
     fogStages[String(stage)] = turf.featureCollection([locked]);
   }
 
-  for (const d of DISTRICTS) {
-    const terr = territoryFeatures.find((f) => f.properties.id === d.territoryId);
-    if (!terr || !turf.booleanPointInPolygon(turf.point(d.coordinates), terr)) {
-      throw new Error(`District ${d.id} is outside territory ${d.territoryId}`);
-    }
-  }
-
-  const districtGeoJSON = turf.featureCollection(
-    DISTRICTS.map((d) =>
-      turf.point(d.coordinates, {
-        id: d.id,
-        name: d.name,
-        subtitle: d.subtitle,
-        chapterId: d.chapterId,
-        territoryId: d.territoryId,
-      })
-    )
-  );
+  const districtGeoJSON = await importDistricts(territoryFeatures);
 
   // Draw only shared borders. The offshore arcs are for mask generation only.
   const borders = [
-    [B_LENTO_KEYS, 1, 2], [B_LENTO_GELLHORN, 1, 3],
+    [B_GOOSE_KEYS, 1, 2], [B_GOOSE_GELLHORN, 1, 3],
     [B_KEYS_GRASS, 2, 4], [B_KEYS_VICE, 2, 6],
     [B_GELLHORN_GRASS, 3, 4], [B_GELLHORN_AMBROSIA, 3, 5],
     [B_GRASS_VICE, 4, 6], [B_GRASS_AMBROSIA, 4, 5], [B_AMBROSIA_VICE, 5, 6],
   ].map(([line, first, last]) => turf.lineString(line, { first, last }));
-  // Keep overview names in open space between mission markers.
-  const anchors = {
-    "key-lento": [-0.96, 0.318],
-    "leonida-keys": [-0.627, 0.235],
-    "port-gellhorn": [-0.947, 0.765],
-    grassrivers: [-0.755, 0.526],
-    ambrosia: [-0.68, 0.98],
-    "vice-city": [-0.49, 0.586],
-  };
-  const labels = territoryFeatures.map((region) => {
-    const label = turf.point(anchors[region.properties.id], region.properties);
-    if (!turf.booleanPointInPolygon(label, region)) {
-      throw new Error(`Label outside ${region.properties.id}`);
+  // Compute the pole of inaccessibility in the same projection as the map.
+  const labels = territoryFeatures.map(region => {
+    const [x, y] = polylabel(turf.toMercator(region).geometry.coordinates, 1);
+    const anchor = turf.toWgs84(turf.point([x, y], region.properties));
+    if (!turf.booleanPointInPolygon(anchor, region)) {
+      throw new Error(`Invalid chapter center for ${region.properties.name}`);
     }
-    return label;
+    return anchor;
   });
 
   await fs.writeFile(
@@ -446,7 +444,7 @@ async function main() {
         paint: {
           "raster-brightness-min": 0.0,
           "raster-brightness-max": 1.0,
-          "raster-contrast": 0.05,
+          "raster-contrast": mode === "night" ? 0.05 : 0.04,
           "raster-saturation": 0.05,
           "raster-fade-duration": 150,
         },
@@ -463,7 +461,7 @@ async function main() {
     JSON.stringify(makeStyle("day"), null, 2)
   );
 
-  console.log("Generated Key Lento, Leonida Keys, Port Gellhorn, Grassrivers, Ambrosia, Vice City.");
+  console.log("Generated Goose Key, Leonida Keys, Port Gellhorn, Grassrivers, Ambrosia, Vice City.");
 }
 
 main().catch((err) => {

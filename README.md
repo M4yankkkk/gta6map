@@ -11,12 +11,12 @@ A MapLibre GL JS + PMTiles interactive campaign atlas for **Vice City CTF (Opera
   - Supports **Night** (tactical dark-ops filter) and **Day** styles (`styles/night.json`, `styles/day.json`), restoring all custom layers, fog masks, and selection state on switch.
   - Zero third-party runtime tile or font CDNs: local SDF glyphs (`Lato` SIL OFL 1.1) and local 1x/2x tactical sprites (`sprites/atlas*.png`).
 - **Six Sequential Chapters & Precomputed Fog of War:**
-  - `I` Small Beginnings (`Lento Bay`, `0 RP`)
-  - `II` Breaking In (`Coral Keys`, `300 RP`)
-  - `III` Dirty Business (`Garrison Port`, `750 RP`)
-  - `IV` Off the Grid (`Cypress Marsh & Hinterland`, `1,500 RP`)
-  - `V` Vice & Power (`Neon Coast`, `2,300 RP`)
-  - `VI` One Last Score (`Crown Point & Vice Core`, `3,200 RP`)
+  - `I` Small Beginnings (`Goose Key`, `0 RP`)
+  - `II` Breaking In (`Leonida Keys`, `300 RP`)
+  - `III` Dirty Business (`Port Gellhorn`, `750 RP`)
+  - `IV` Off the Grid (`Grassrivers`, `1,500 RP`)
+  - `V` Vice & Power (`Ambrosia`, `2,300 RP`)
+  - `VI` One Last Score (`Vice City`, `3,200 RP`)
   - Seamless non-overlapping territory polygons (`geojson/territories.geojson`) and precomputed locked-world fog masks (`geojson/fog-masks.json`) validated with Turf.js.
 - **29 Mock Missions & Dedicated Mission Route (`/missions/:missionId`):**
   - Covers all 7 categories (`web`, `crypto`, `forensics`, `rev`, `pwn`, `osint`, `misc`).
@@ -31,6 +31,7 @@ A MapLibre GL JS + PMTiles interactive campaign atlas for **Vice City CTF (Opera
 
 ```sh
 npm install
+npm run atlas:places     # Rebuild territories and place labels from the offline GTAVIMap snapshot
 npm run atlas:validate   # Validate PMTiles header, fog masks, and 29 mission coordinates
 npm run dev              # Start Vite dev server at http://localhost:5173
 ```
@@ -64,3 +65,9 @@ curl -i -H 'Range: bytes=0-127' http://localhost:4173/maps/atlas-v1/tiles/day.pm
 - Server-side chapter eligibility enforcement on listing, mission detail, and submissions.
 - Authoritative progress snapshots for dynamic scoring.
 
+
+### Map place data
+
+The atlas builds place labels from [GTAVIMap districts](https://jeanropke.github.io/GTAVIMap/data/gtavi/regions.json). To refresh, replace `scripts/data/gtavimap-regions.json` with the new dataset, update its checksum in the atlas attribution file, and run `npm run atlas:places`. No remote request is made during gameplay.
+
+The generator projects native map coordinates onto the local raster grid and uses polygon containment to assign unlock chapters. Leonida and Gulf of Leonida are excluded because they span the campaign or lie offshore. Chapter titles use Polylabel centers computed from the campaign polygons. Geographic labels use the imported coordinates.

@@ -4,8 +4,8 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "key-lento",
-        "name": "Key Lento",
+        "id": "goose-key",
+        "name": "Goose Key",
         "chapterId": 1
       },
       "geometry": {
@@ -1294,15 +1294,15 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "key-lento",
-        "name": "Key Lento",
+        "id": "goose-key",
+        "name": "Goose Key",
         "chapterId": 1
       },
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -0.96,
-          0.318
+          -0.9419115397652865,
+          0.2695557142017389
         ]
       }
     },
@@ -1316,8 +1316,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -0.627,
-          0.235
+          -0.56068458385314,
+          0.3218984966779804
         ]
       }
     },
@@ -1331,8 +1331,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -0.947,
-          0.765
+          -0.9527145004272459,
+          0.6530621318926471
         ]
       }
     },
@@ -1346,8 +1346,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -0.755,
-          0.526
+          -0.727836227416992,
+          0.45927138215895214
         ]
       }
     },
@@ -1361,8 +1361,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -0.68,
-          0.98
+          -0.654755805197241,
+          1.0085075074535943
         ]
       }
     },
@@ -1376,8 +1376,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -0.49,
-          0.586
+          -0.4898498916625975,
+          0.6483706420168094
         ]
       }
     }
