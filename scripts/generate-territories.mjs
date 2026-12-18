@@ -421,7 +421,10 @@ async function main() {
     sources: {
       basemap: {
         type: "raster",
-        url: "pmtiles:///maps/atlas-v1/tiles/day.pmtiles",
+        url:
+          mode === "night"
+            ? "pmtiles:///maps/atlas-v1/tiles/night.pmtiles"
+            : "pmtiles:///maps/atlas-v1/tiles/day.pmtiles",
         tileSize: 256,
         minzoom: 8,
         maxzoom: 17,
@@ -440,22 +443,13 @@ async function main() {
         id: "basemap-raster",
         type: "raster",
         source: "basemap",
-        paint:
-          mode === "night"
-            ? {
-                "raster-brightness-min": 0.0,
-                "raster-brightness-max": 0.62,
-                "raster-contrast": 0.22,
-                "raster-saturation": -0.2,
-                "raster-fade-duration": 150,
-              }
-            : {
-                "raster-brightness-min": 0.0,
-                "raster-brightness-max": 1.0,
-                "raster-contrast": 0.04,
-                "raster-saturation": 0.05,
-                "raster-fade-duration": 150,
-              },
+        paint: {
+          "raster-brightness-min": 0.0,
+          "raster-brightness-max": 1.0,
+          "raster-contrast": 0.05,
+          "raster-saturation": 0.05,
+          "raster-fade-duration": 150,
+        },
       },
     ],
   });

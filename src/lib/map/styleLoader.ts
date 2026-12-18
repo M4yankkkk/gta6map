@@ -90,7 +90,11 @@ export async function loadAtlasStyle(
     style.glyphs = toOriginUrl(style.glyphs);
   }
   if (style.sources) {
-    const pmtilesOverride = import.meta.env.VITE_PMTILES_URL?.trim();
+    const pmtilesOverride = (
+      theme === "night"
+        ? import.meta.env.VITE_NIGHT_PMTILES_URL
+        : import.meta.env.VITE_PMTILES_URL
+    )?.trim();
     if (pmtilesOverride && style.sources.basemap) {
       style.sources.basemap.url = pmtilesOverride.startsWith("pmtiles://")
         ? pmtilesOverride
