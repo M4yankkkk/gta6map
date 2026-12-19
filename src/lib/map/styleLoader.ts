@@ -1,3 +1,4 @@
+import { archiveUrl } from "./archiveUrl";
 import { z } from "zod";
 import type { FeatureCollection } from "geojson";
 import type { StyleSpecification } from "maplibre-gl";
@@ -90,15 +91,9 @@ export async function loadAtlasStyle(
     style.glyphs = toOriginUrl(style.glyphs);
   }
   if (style.sources) {
-    const pmtilesOverride = (
-      theme === "night"
-        ? import.meta.env.VITE_NIGHT_PMTILES_URL
-        : import.meta.env.VITE_PMTILES_URL
-    )?.trim();
-    if (pmtilesOverride && style.sources.basemap) {
-      style.sources.basemap.url = pmtilesOverride.startsWith("pmtiles://")
-        ? pmtilesOverride
-        : `pmtiles://${pmtilesOverride}`;
+    const basemap = style.sources.basemap;
+    if (basemap?.url?.startsWith("pmtiles://")) {
+      basemap.url = `pmtiles://${archiveUrl(theme, basemap.url)}`;
     }
     for (const src of Object.values(style.sources)) {
       if (typeof src.url === "string") {

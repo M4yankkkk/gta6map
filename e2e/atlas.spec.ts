@@ -239,3 +239,25 @@ test("demo players join a crew, share solves and see their ranking", async ({ pa
   await page.screenshot({ path: "test-results/crew-mobile.png", fullPage: true });
   await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
 });
+
+test("mission and crew previews paint raster tiles from the configured archive", async ({ page }) => {
+  const assertPainted = async (selector: string) => {
+    const canvas = page.locator(selector);
+    await expect(canvas).toBeVisible();
+    await expect.poll(() => canvas.evaluate((element: HTMLCanvasElement) => {
+      const ctx = element.getContext("2d")!;
+      return ctx.getImageData(element.width / 2, element.height / 2, 1, 1).data[3];
+    }), { timeout: 10000 }).toBe(255);
+  };
+
+  await page.goto("/");
+  await expect(page.locator(".maplibregl-canvas")).toBeVisible();
+  await page.getByRole("button", { name: "Missions", exact: true }).click();
+  await page.getByRole("button", { name: "Locate" }).first().click();
+  await assertPainted("aside .location-image canvas");
+  await page.getByRole("link", { name: "View Mission" }).click();
+  await assertPainted(".mission-location canvas");
+  await assertPainted(".mission-backdrop canvas");
+  await page.goto("/crew");
+  await assertPainted(".mission-backdrop canvas");
+});
