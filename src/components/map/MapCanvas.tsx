@@ -1,3 +1,4 @@
+import type { LoadStage } from "./AtlasLoading";
 import { ChapterLabels } from "./ChapterLabels";
 import { MissionPreview } from "../missions/MissionPreview";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -37,6 +38,8 @@ import { addTerritoryFogLayers } from "./TerritoryFog";
 import { MapControls } from "./MapControls";
 
 interface MapCanvasProps {
+  isLoading: boolean;
+  onStage: (stage: LoadStage) => void;
   chapters: Chapter[];
   highestUnlockedChapter: ChapterId;
   missions: MissionSummary[];
@@ -64,6 +67,8 @@ function prefersReducedMotion(): boolean {
 }
 
 export function MapCanvas({
+  isLoading,
+  onStage,
   chapters,
   highestUnlockedChapter,
   missions,
@@ -101,7 +106,6 @@ export function MapCanvas({
   selectedIdRef.current = selectedMissionId;
 
   const [webglSupported] = useState(() => isWebGLAvailable());
-  const [isLoading, setIsLoading] = useState(true);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [retryToken, setRetryToken] = useState(0);
@@ -139,9 +143,13 @@ export function MapCanvas({
 
   // Initialize MapLibre once
   useEffect(() => {
-    if (!webglSupported || !containerRef.current) return;
+    if (!webglSupported) {
+      onStage("ready");
+      return;
+    }
+    if (!containerRef.current) return;
     let cancelled = false;
-    setIsLoading(true);
+    onStage("atlas");
     setLoadError(null);
 
     ensurePmtilesProtocol();
@@ -155,6 +163,7 @@ export function MapCanvas({
         ]);
         if (cancelled || !containerRef.current) return;
 
+        onStage("tiles");
         assetsRef.current = assets;
         currentThemeRef.current = mapTheme;
 
@@ -191,7 +200,7 @@ export function MapCanvas({
           if (cancelled) return;
           applyCustomLayers(map);
           isReadyRef.current = true;
-          setIsLoading(false);
+          onStage("ready");
 
           if (!savedCamera) {
             focusOnChapter(chapterRef.current, true);
@@ -202,7 +211,7 @@ export function MapCanvas({
           // Only surface fatal source/tile errors, ignore transient aborted requests
           const msg = ev?.error?.message ?? "";
           if (msg && !msg.includes("AbortError")) {
-            setIsLoading(false);
+            onStage("ready");
             setLoadError(msg);
           }
         });
@@ -323,7 +332,7 @@ export function MapCanvas({
         };
       } catch (err) {
         if (!cancelled) {
-          setIsLoading(false);
+          onStage("ready");
           setLoadError(
             err instanceof Error ? err.message : "Failed to initialize atlas"
           );
@@ -469,18 +478,6 @@ export function MapCanvas({
           chapters={chapters}
           onClose={() => setSelectedMissionId(null)}
         />
-      )}
-
-      {isLoading && (
-        <div
-          className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center bg-[#060911]/75 backdrop-blur-xs"
-          role="status"
-          aria-live="polite"
-        >
-          <div className="rounded-xl border border-slate-400/20 bg-[#090e1a]/90 px-5 py-3 font-mono-tech text-xs uppercase tracking-widest text-[#2dd4bf]">
-            Initializing SHERLOCKED 3.0…
-          </div>
-        </div>
       )}
 
       {loadError && (

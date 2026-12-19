@@ -13,7 +13,7 @@ test.describe("SHERLOCKED 3.0", () => {
     await expect(page.getByText("0/4", { exact: true })).toBeVisible();
     await page.getByRole("button", { name: "Collapse progress" }).click();
     await expect(page.getByRole("region", { name: "Campaign progress" })).toBeHidden();
-    await expect(page.getByText("Initializing SHERLOCKED 3.0…")).toBeHidden({ timeout: 15000 });
+    await expect(page.locator(".atlas-loading")).toBeHidden({ timeout: 15000 });
     await page.waitForTimeout(600);
     await page.screenshot({
       path: "test-results/e2e_desktop_ch1.png",
@@ -57,7 +57,7 @@ test.describe("SHERLOCKED 3.0", () => {
     await expect(page.getByRole("heading", { name: "SHERLOCKED 3.0" })).toBeVisible();
     await expect(page.getByRole("button", { name: "Zoom in" })).toBeVisible();
     await expect(page.getByRole("button", { name: /Missions/i })).toBeVisible();
-    await expect(page.getByText("Initializing SHERLOCKED 3.0…")).toBeHidden({ timeout: 15000 });
+    await expect(page.locator(".atlas-loading")).toBeHidden({ timeout: 15000 });
     await page.waitForTimeout(500);
     await page.screenshot({
       path: "test-results/e2e_mobile_ch1.png",
@@ -69,7 +69,7 @@ test("mission card follows its point and closes with Escape", async ({ page }) =
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
   await expect(page.locator(".maplibregl-canvas")).toBeVisible();
-  await expect(page.getByText("Initializing SHERLOCKED 3.0…")).toBeHidden();
+  await expect(page.locator(".atlas-loading")).toBeHidden();
   await page.getByRole("button", { name: "Missions", exact: true }).click();
   await page.getByRole("button", { name: "Locate" }).first().click();
   const card = page.getByRole("complementary", { name: /Mission preview/ });
@@ -160,7 +160,7 @@ test("chapter unlock offers the new region below the map title", async ({ page }
   await page.getByRole("link", { name: "Back to Map" }).click();
   const reveal = page.getByRole("region", { name: "Chapter II unlocked" });
   await expect(reveal.getByRole("heading", { name: "Breaking In" })).toBeVisible();
-  await expect(page.getByText("Initializing SHERLOCKED 3.0…")).toBeHidden();
+  await expect(page.locator(".atlas-loading")).toBeHidden();
   for (const width of [1280, 390]) {
     await page.setViewportSize({ width, height: 844 });
     const brand = (await page.getByText("Operation Sundown", { exact: true }).boundingBox())!;
@@ -255,9 +255,32 @@ test("mission and crew previews paint raster tiles from the configured archive",
   await page.getByRole("button", { name: "Missions", exact: true }).click();
   await page.getByRole("button", { name: "Locate" }).first().click();
   await assertPainted("aside .location-image canvas");
+  const mapCanvas = await page.locator(".maplibregl-canvas").elementHandle();
   await page.getByRole("link", { name: "View Mission" }).click();
   await assertPainted(".mission-location canvas");
   await assertPainted(".mission-backdrop canvas");
+  await page.getByRole("link", { name: "Back to Map" }).click();
+  await expect(page.locator(".maplibregl-canvas")).toBeVisible();
+  expect(await mapCanvas!.evaluate(el => el === document.querySelector(".maplibregl-canvas"))).toBe(true);
+  await expect(page.locator(".atlas-loading")).toHaveCount(0);
   await page.goto("/crew");
   await assertPainted(".mission-backdrop canvas");
+});
+
+test("compact loader leaves the HUD visible until the map is ready", async ({ page }) => {
+  let finish!: () => void;
+  const pending = new Promise<void>(resolve => { finish = resolve; });
+  await page.route("**/atlas-v1/manifest.json", async route => {
+    await pending;
+    await route.continue();
+  });
+  await page.goto("/");
+  await expect(page.locator(".atlas-loading")).toContainText("Loading map");
+  await expect(page.getByRole("button", { name: "Progress" })).toBeVisible();
+  await page.screenshot({ path: "test-results/intro.png" });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.screenshot({ path: "test-results/intro-mobile.png" });
+  finish();
+  await expect(page.locator(".atlas-loading")).toBeHidden({ timeout: 15000 });
+  await expect(page.getByRole("button", { name: "Progress" })).toBeVisible();
 });
